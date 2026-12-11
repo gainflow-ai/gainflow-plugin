@@ -1,7 +1,7 @@
 {
   "name": "gainflow",
   "displayName": "Gainflow",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live web data for your agent: read any page as clean Markdown or JSON, search, map and crawl sites, get brand kits with KYB audits, and watch pages for changes.",
   "author": {
     "name": "Gainflow",
