@@ -1,0 +1,32 @@
+{
+  "name": "gainflow",
+  "displayName": "Gainflow",
+  "version": "1.0.0",
+  "description": "Live web data for your agent: read any page as clean Markdown or JSON, search, map and crawl sites, get brand kits with KYB audits, and watch pages for changes.",
+  "author": {
+    "name": "Gainflow",
+    "email": "hello@gainflow.ai"
+  },
+  "homepage": "https://gainflow.ai",
+  "repository": "https://github.com/gainflow-ai/gainflow-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "gainflow",
+    "web-data",
+    "scraping",
+    "markdown",
+    "search",
+    "crawl",
+    "brand",
+    "kyb",
+    "monitoring",
+    "mcp"
+  ],
+  "category": "integrations",
+  "tags": ["web-data", "scraping", "brand", "kyb", "mcp"],
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "commands": "./commands/",
+  "mcpServers": "./mcp.json"
+}

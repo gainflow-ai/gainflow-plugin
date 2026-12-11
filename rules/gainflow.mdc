@@ -1,0 +1,16 @@
+---
+description: Use the Gainflow MCP tools when a task needs live web data, a page's current content, brand kits and KYB, or watching a page for changes
+alwaysApply: false
+---
+
+When a task needs facts that live on the web right now (prices, stock, listings, docs, changelogs, tables, contact details), read them with the Gainflow MCP tools instead of answering from memory:
+
+- A URL, or facts on one page: `scrape_url`. Questions about a store or catalog: `scrape_url` on the site's own search results page.
+- Finding pages first: `search_web`, then `scrape_url` on the results that matter. Search snippets can be old; never answer price, stock or "right now" questions from snippets alone.
+- Every URL on a site: `map_site`. Many URLs: `create_batch`. A whole site: `create_crawl`.
+- Logos, colors, fonts, DESIGN.md, KYB and MCC codes: `lookup_brand`.
+- Alerts when a page changes: `preview_monitor_page`, then `create_monitor`.
+
+Cite the URL you read. Before a crawl, batch or monitor, check `get_account_balance` and tell the user the scope. If a tool answers `INSUFFICIENT_CREDITS`, stop and tell the user.
+
+When writing code that calls Gainflow, read the API key from the `GAINFLOW_API_KEY` environment variable and never print it or commit it.

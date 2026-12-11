@@ -1,0 +1,83 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Gainflow" width="96" height="96">
+</p>
+
+# Gainflow for Gemini CLI and Grok Build
+
+Live web data for your coding agent. [Gainflow](https://gainflow.ai) reads public web pages as they are right now and returns clean Markdown or JSON, including pages that need a full browser and PDFs. It also searches the web, maps and crawls sites, returns brand kits with KYB audits, and watches pages for changes.
+
+This repository is the Gainflow extension for [Gemini CLI](https://geminicli.com) and the Gainflow plugin for [Grok Build](https://cursor.com/marketplace). Both connect your agent to the hosted Gainflow MCP server at `https://mcp.gainflow.ai/mcp` and teach it when to use each tool.
+
+## Install
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/gainflow-ai/gainflow-plugin
+```
+
+Start `gemini`. The first Gainflow tool call opens your browser to sign in; you can also run `/mcp auth gainflow`. Update later with `gemini extensions update gainflow`.
+
+### Grok Build
+
+Install Gainflow from the [Grok Build Marketplace](https://cursor.com/marketplace), or load it from this repository:
+
+```bash
+git clone https://github.com/gainflow-ai/gainflow-plugin ~/.cursor/plugins/local/gainflow
+```
+
+Then run **Developer: Reload Window** and open **Customize** to check that the Gainflow MCP server, skill, rule and commands are there. Grok Build asks you to sign in the first time it calls a Gainflow tool.
+
+### Other apps
+
+Claude, ChatGPT, Claude Code, Codex, OpenCode and any client that supports remote MCP servers over HTTP: see [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
+
+## Sign in
+
+Sign in with your Gainflow account in the browser window that opens (Google, GitHub or email). New accounts get 1,000 free credits; plans start at $19 a month on [gainflow.ai/pricing](https://gainflow.ai/pricing).
+
+Where there is no browser, such as CI, use an API key from [app.gainflow.ai/api-keys](https://app.gainflow.ai/api-keys) instead. In Gemini CLI:
+
+```bash
+gemini mcp add --scope user --transport http gainflow https://mcp.gainflow.ai/mcp \
+  --header "Authorization: Bearer $GAINFLOW_API_KEY"
+```
+
+A server in your own settings takes precedence over the one from the extension. Keep the key in an environment variable and never commit it.
+
+## What's inside
+
+| Part | Gemini CLI | Grok Build | What it does |
+| --- | --- | --- | --- |
+| MCP server `gainflow` | `gemini-extension.json` | `mcp.json` | 23 tools: `scrape_url`, `search_web`, `map_site`, crawls, batches, `lookup_brand`, monitors, credits |
+| Context | `GEMINI.md` | `rules/gainflow.mdc` | Which tool to pick for which job |
+| Skill `gainflow` | `skills/gainflow` | `skills/gainflow` | The REST API and SDKs, for when you write code against Gainflow |
+| Commands | `/gainflow:read-page`, `/gainflow:search-web`, `/gainflow:brand-kit`, `/gainflow:watch-page` | `/read-page`, `/search-web`, `/brand-kit`, `/watch-page` | Ready prompts for the most common jobs |
+
+The skill is a copy of [gainflow.ai/skill.md](https://gainflow.ai/skill.md); a daily workflow copies it again when it changes.
+
+## Try it
+
+> Read https://gainflow.ai/pricing and list every plan with its monthly price and credits.
+
+> /gainflow:brand-kit gainflow.ai
+
+> Map docs.gainflow.ai and list the pages about monitors.
+
+> Watch https://gainflow.ai/pricing every day and tell me when a price changes.
+
+## Costs
+
+Tool calls that read the web, look up a brand or run a monitor check cost credits; balance, usage and the plan cost nothing. Ask your agent for your balance or open [app.gainflow.ai](https://app.gainflow.ai). Every price is on [Credits](https://docs.gainflow.ai/credits).
+
+## Links
+
+- Docs: [docs.gainflow.ai](https://docs.gainflow.ai)
+- MCP tools and prices: [docs.gainflow.ai/mcp-tools](https://docs.gainflow.ai/mcp-tools)
+- Gemini CLI guide: [docs.gainflow.ai/integrations/gemini-cli](https://docs.gainflow.ai/integrations/gemini-cli)
+- Grok Build guide: [docs.gainflow.ai/integrations/grok-build](https://docs.gainflow.ai/integrations/grok-build)
+- Support: [hello@gainflow.ai](mailto:hello@gainflow.ai)
+
+## License
+
+[MIT](LICENSE)
