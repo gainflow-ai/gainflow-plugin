@@ -87,7 +87,6 @@ for name in sorted(gemini_commands):
         fail(f"{path.relative_to(ROOT)}: needs a description and a prompt with {{{{args}}}}")
 
 # The ChatGPT and Codex package (chatgpt/, zipped by scripts/build-chatgpt-plugin.py).
-APP_ID = "asdk_app_6b167d26d7208191b0f874724f448086"
 chatgpt = load_json("chatgpt/plugin.json")
 openai = chatgpt.get("extensions", {}).get("com.openai", {})
 interface = openai.get("interface", {})
@@ -108,8 +107,10 @@ for key in ("displayName", "shortDescription", "longDescription", "privacyPolicy
 for key in ("logo", "composerIcon"):
     if not (ROOT / interface.get(key, "missing")).exists():
         fail(f"chatgpt/plugin.json: interface.{key} must be a file in this repository")
-if load_json("chatgpt/.app.json").get("apps", {}).get("gainflow", {}).get("id") != APP_ID:
-    fail(f"chatgpt/.app.json: apps.gainflow.id must be {APP_ID}")
+if (ROOT / "chatgpt/.app.json").exists() or "apps" in openai:
+    fail("chatgpt/: OpenAI refuses packages with .app.json; declare the MCP server URL in mcp.json only")
+if len(interface.get("shortDescription", "")) > 30:
+    fail("chatgpt/plugin.json: shortDescription (the subtitle) must be 30 characters or fewer")
 chatgpt_server = load_json("chatgpt/mcp.json").get("mcpServers", {}).get("gainflow", {})
 if chatgpt_server.get("url") != MCP_URL:
     fail(f"chatgpt/mcp.json: mcpServers.gainflow.url must be {MCP_URL}")

@@ -7,15 +7,22 @@ description: "Get a new user started with Gainflow: check the connection, work o
 
 Own the setup and the first useful result. The user should end this conversation holding something they can use today, made from their own company, competitor, document or question, and knowing how to ask for more. A tour of features is a failure; one real result about their own work is the goal.
 
-## 1. Check the connection
+## 1. Go straight to something useful
 
-Call `get_account_balance`. It costs no credits. On success, say in one short line that Gainflow is connected and how many credits the account has.
+Do not start with a connection or balance check: the first real call shows whether Gainflow is connected, and costs nothing extra to find out. Your first message is the choice of starts below (or the result itself, when the user already asked for something concrete).
 
-If the app asks the user to sign in or reconnect, let it show its own sign-in flow, wait, then call the tool again. Never ask for a password, an API key or a token in chat. A timeout is not a sign-in failure: say what happened and try once more.
+If that first call answers that the user must sign in, let the app show its own sign-in flow, wait, then run the call again. Never ask for a password, an API key or a token in chat.
 
 ## 2. Make it about them
 
-Use what the conversation and the app's memory already say about the user: their company and its website, what they sell, who they compete with, what they are building or researching. Treat it as a suggestion, say where it came from in a few words, and let the user correct it. Do not claim to know things you were not given, and send Gainflow only what the task needs.
+Before offering anything, look at what the user actually works on, using only what the app lets you read: its memory about the user, their recent conversations when the app offers to search or reference them, and the current project. Look for their company and website, their customers and competitors, the products and tools they are choosing between, the topics they keep researching and the pages they keep coming back to.
+
+Build the starts from that: two or three concrete results about their own recurring work, written with their names ("what Acme's three competitors charge today", "a brief on Northwind before Thursday's call", "the latest Next.js release notes for the app you are building"). Say in a few words where each idea came from ("from your recent chats about pricing"), so they can correct it.
+
+- Spread the starts across different parts of their work; do not build all of them around one company or one tool.
+- Do not repeat a start the user already ran in an earlier setup; offer the next step instead.
+- Do not read files, browsing history or other data the app has not offered you, and do not send Gainflow personal details the task does not need.
+- Treat what you find as suggestions, not facts. The current request always wins.
 
 If the user already asked for something concrete, do that and skip the menu.
 
@@ -43,7 +50,7 @@ Run the smallest set of calls that produces the result, usually one or two, then
 - **Current docs:** `map_site` with a search word, or `search_web` limited to the docs domain, then `scrape_url` on the right page. Quote the lines you used.
 - **Who is this business:** `lookup_brand` with `"kyb"` in `include`.
 
-Search snippets can be days or months old, so take prices, stock and other fast-changing facts from the page itself, never from a snippet. If a page could not be read, say so plainly and offer the next best source. Do not invent values to fill a table.
+Write tables in standard Markdown: a header row, then a separator row made of plain hyphens and pipes (`| --- | --- |`), never dashes of any other kind, or the table will not render. Search snippets can be days or months old, so take prices, stock and other fast-changing facts from the page itself, never from a snippet. If a page could not be read, say so plainly and offer the next best source. Do not invent values to fill a table.
 
 ## 4. Nothing that keeps spending
 

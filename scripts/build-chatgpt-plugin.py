@@ -3,8 +3,7 @@
 https://platform.openai.com/plugins for the Gainflow plugin in ChatGPT and Codex.
 
 The package is the Agent Plugins layout OpenAI documents
-(https://developers.openai.com/plugins/build/plugins): plugin.json, mcp.json and
-.app.json from chatgpt/, plus this repository's skills/ and the logo.
+(https://developers.openai.com/plugins/build/plugins): plugin.json and mcp.json from chatgpt/, plus this repository's skills/ and the logo.
 """
 
 import pathlib
@@ -16,7 +15,6 @@ OUT = ROOT / "dist" / "gainflow-chatgpt-plugin.zip"
 files: list[tuple[pathlib.Path, str]] = [
     (ROOT / "chatgpt/plugin.json", "plugin.json"),
     (ROOT / "chatgpt/mcp.json", "mcp.json"),
-    (ROOT / "chatgpt/.app.json", ".app.json"),
     (ROOT / "assets/logo.png", "assets/logo.png"),
 ]
 for path in sorted((ROOT / "skills").rglob("*")):

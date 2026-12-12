@@ -16,3 +16,5 @@ Build the brief from the company's own pages and recent coverage, not from memor
 For a merchant or customer check, lead with the business model, the MCC and NAICS codes, the risk tier and the compliance notes from step 2, and say that this profile is read from the company's public site.
 
 Every call costs credits from the user's Gainflow balance; say the total at the end.
+
+Write tables in standard Markdown with a separator row of plain hyphens (`| --- | --- |`), never other dash characters, so they render.
