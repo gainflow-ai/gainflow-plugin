@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-12)
+
+- The Claude plugin lives in `claude/`, built by `scripts/build-claude-plugin.py` from `claude-src/`, `skills/` and the Markdown commands: Anthropic's directory accepts only Markdown, JSON and images in a plugin folder, so the repository root (scripts, workflows, Gemini commands) cannot be submitted. API key examples there use `YOUR_API_KEY`. The marketplace entry points to `./claude`; `validate.py` fails when `claude/` is out of date.
+
 ## 1.2.0 (2026-12-12)
 
 - Claude and Claude Code plugin: `.claude-plugin/plugin.json`, `marketplace.json` and `.mcp.json` with the hosted MCP server, so the same skills (`get-started`, `price-comparison`, `brand-kit`, `company-brief`, `gainflow`) load in Claude. Install line in the README.

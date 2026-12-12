@@ -131,6 +131,15 @@ for path in own_copy:
     if DASHES.search(text):
         fail(f"{path.relative_to(ROOT)}: en or em dash")
 
+import subprocess
+
+built = subprocess.run([sys.executable, str(ROOT / "scripts/build-claude-plugin.py"), "--check"], capture_output=True, text=True)
+if built.returncode:
+    fail((built.stderr or built.stdout).strip())
+for path in (ROOT / "claude-src").glob("*"):
+    if BANNED.search(path.read_text()):
+        fail(f"{path.relative_to(ROOT)}: wording that claims to get past site protections")
+
 if errors:
     print("\n".join(f"error: {e}" for e in errors))
     sys.exit(1)
