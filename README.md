@@ -2,13 +2,25 @@
   <img src="assets/logo.png" alt="Gainflow" width="96" height="96">
 </p>
 
-# Gainflow for Gemini CLI and Grok Build
+# Gainflow for Claude, ChatGPT, Gemini CLI and Grok Build
 
 Live web data for your coding agent. [Gainflow](https://gainflow.ai) reads public web pages as they are right now and returns clean Markdown or JSON, including pages that need a full browser and PDFs. It also searches the web, maps and crawls sites, returns brand kits with KYB audits, and watches pages for changes.
 
-This repository is the Gainflow extension for [Gemini CLI](https://geminicli.com) and the Gainflow plugin for [Grok Build](https://cursor.com/marketplace). Both connect your agent to the hosted Gainflow MCP server at `https://mcp.gainflow.ai/mcp` and teach it when to use each tool.
+This repository is the Gainflow plugin for Claude and Claude Code, ChatGPT and Codex, and [Grok Build](https://cursor.com/marketplace), and the Gainflow extension for [Gemini CLI](https://geminicli.com). Each connects your agent to the hosted Gainflow MCP server at `https://mcp.gainflow.ai/mcp` and teach it when to use each tool.
 
 ## Install
+
+### Claude Code
+
+```bash
+/plugin install gainflow --marketplace gainflow-ai/gainflow-plugin
+```
+
+Run `/mcp` to sign in to Gainflow in your browser. The skills then load when your request fits, or by name, for example `/gainflow:get-started` or `/gainflow:price-comparison`.
+
+### Claude
+
+Add the Gainflow plugin from the [Claude directory](https://claude.ai/directory) and connect Gainflow under **Connectors** on the plugin's page. The Gainflow connector alone is also in the directory.
 
 ### Gemini CLI
 
@@ -42,7 +54,7 @@ It writes `dist/gainflow-chatgpt-plugin.zip`, uploaded as a new version at [plat
 
 ### Other apps
 
-Claude, Claude Code, OpenCode and any client that supports remote MCP servers over HTTP: see [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
+OpenCode and any client that supports remote MCP servers over HTTP: see [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
 
 ## Sign in
 

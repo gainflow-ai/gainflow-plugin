@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 (2026-12-12)
+
+- Claude and Claude Code plugin: `.claude-plugin/plugin.json`, `marketplace.json` and `.mcp.json` with the hosted MCP server, so the same skills (`get-started`, `price-comparison`, `brand-kit`, `company-brief`, `gainflow`) load in Claude. Install line in the README.
+
 ## 1.1.1 (2026-12-12)
 
 - ChatGPT package: no `.app.json` (OpenAI refuses packages that reference an app; the MCP server URL is enough) and a subtitle of 30 characters or fewer, both from the review portal's findings.
