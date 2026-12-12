@@ -117,7 +117,12 @@ if chatgpt_server.get("url") != MCP_URL:
 # The skill is a verbatim copy of gainflow.ai/skill.md and is checked where it is written.
 own_copy = [ROOT / "README.md", ROOT / "GEMINI.md", ROOT / "CHANGELOG.md", ROOT / "gemini-extension.json",
             ROOT / ".cursor-plugin/plugin.json", *(ROOT / "rules").glob("*.mdc"), *(ROOT / "commands").rglob("*.*"),
-            ROOT / "skills/get-started/SKILL.md", ROOT / "chatgpt/plugin.json"]
+            *(path for path in (ROOT / "skills").glob("*/SKILL.md") if path.parent.name != "gainflow"),
+            ROOT / "chatgpt/plugin.json"]
+for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
+    fields = front_matter(path)
+    if fields.get("name") != path.parent.name or not fields.get("description"):
+        fail(f"{path.relative_to(ROOT)}: name must be {path.parent.name} and a description is required")
 for path in own_copy:
     text = path.read_text()
     if BANNED.search(text):

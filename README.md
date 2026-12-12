@@ -65,6 +65,7 @@ A server in your own settings takes precedence over the one from the extension. 
 | Context | `GEMINI.md` | `rules/gainflow.mdc` | Which tool to pick for which job |
 | Skill `gainflow` | `skills/gainflow` | `skills/gainflow` | The REST API and SDKs, for when you write code against Gainflow |
 | Skill `get-started` | `skills/get-started` | `skills/get-started` | Setup: checks the connection, asks what you need once, delivers a first result |
+| Skills `price-comparison`, `brand-kit`, `company-brief` | `skills/` | `skills/` | Live pricing tables, brand kits with DESIGN.md, one-screen company briefs |
 | Commands | `/gainflow:read-page`, `/gainflow:search-web`, `/gainflow:brand-kit`, `/gainflow:watch-page` | `/read-page`, `/search-web`, `/brand-kit`, `/watch-page` | Ready prompts for the most common jobs |
 
 The skill is a copy of [gainflow.ai/skill.md](https://gainflow.ai/skill.md); a daily workflow copies it again when it changes.
