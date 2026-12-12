@@ -2,7 +2,7 @@
   "name": "gainflow",
   "displayName": "Gainflow",
   "version": "1.2.1",
-  "description": "Live web data in Claude: read pages and PDFs as they are now, compare what competitors charge, brief yourself on a company, get a brand's logo, colors, fonts and DESIGN.md, search the web, crawl sites and watch a page for changes. Sign in with your Gainflow account on first use; no API key to paste.",
+  "description": "Live web pages, competitor prices, company briefs and brand kits in Claude.",
   "author": {
     "name": "Gainflow",
     "url": "https://gainflow.ai"
@@ -22,5 +22,8 @@
     "monitoring"
   ],
   "privacyPolicyUrl": "https://gainflow.ai/privacy",
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "termsOfServiceUrl": "https://gainflow.ai/terms",
+  "supportUrl": "https://docs.gainflow.ai/support",
+  "documentationUrl": "https://docs.gainflow.ai"
 }
