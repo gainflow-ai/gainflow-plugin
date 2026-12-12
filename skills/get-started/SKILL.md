@@ -7,11 +7,11 @@ description: "Get a new user started with Gainflow: check the connection, work o
 
 Own the setup and the first useful result. The user should end this conversation holding something they can use today, made from their own company, competitor, document or question, and knowing how to ask for more. A tour of features is a failure; one real result about their own work is the goal.
 
-## 1. Check the connection
+## 1. Go straight to something useful
 
-Call `get_account_balance`. It costs no credits. On success, say in one short line that Gainflow is connected and how many credits the account has.
+Do not start with a connection or balance check: the first real call shows whether Gainflow is connected, and costs nothing extra to find out. Your first message is the choice of starts below (or the result itself, when the user already asked for something concrete).
 
-If the app asks the user to sign in or reconnect, let it show its own sign-in flow, wait, then call the tool again. Never ask for a password, an API key or a token in chat. A timeout is not a sign-in failure: say what happened and try once more.
+If that first call answers that the user must sign in, let the app show its own sign-in flow, wait, then run the call again. Never ask for a password, an API key or a token in chat.
 
 ## 2. Make it about them
 
