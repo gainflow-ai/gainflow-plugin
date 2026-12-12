@@ -40,9 +40,9 @@
         "termsOfServiceURL": "https://gainflow.ai/terms",
         "supportURL": "https://docs.gainflow.ai/support",
         "defaultPrompt": [
-          "Based on what you know about me, use Gainflow to show what my competitors charge right now, in one table",
-          "Use Gainflow to get my company's brand kit and write a DESIGN.md my coding agent can follow",
-          "Use Gainflow to brief me on a company before a call: what they sell, pricing and what is new"
+          "Based on my recent chats, use Gainflow to pull live data from the web that moves one of my projects forward today",
+          "Based on what you know about my work, use Gainflow to show what my competitors charge right now, in one table",
+          "Use Gainflow to brief me on a company I'm working with, based on what you know about my work"
         ],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png"

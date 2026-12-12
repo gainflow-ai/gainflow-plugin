@@ -5,6 +5,7 @@
 - ChatGPT package: no `.app.json` (OpenAI refuses packages that reference an app; the MCP server URL is enough) and a subtitle of 30 characters or fewer, both from the review portal's findings.
 - Skills ask for standard Markdown tables (`| --- |` separators): in a ChatGPT test the model wrote the separator with long dashes and the table showed as raw text.
 - `get-started` opens with the choice of starts instead of a balance check: one round trip less before the first result.
+- `get-started` builds its starts from the user's own recurring work (app memory, recent chats when the app offers them, the current project), spreads them across that work and does not repeat a start from an earlier setup. Starter prompts ask for results based on the user's own chats and work.
 
 ## 1.1.0 (2026-12-12)
 
