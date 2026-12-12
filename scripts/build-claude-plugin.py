@@ -10,6 +10,7 @@ Run: python3 scripts/build-claude-plugin.py          (writes claude/)
 """
 
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -18,6 +19,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "claude"
 # The directory refuses plugins that read a credential from the user's machine; the docs show a placeholder.
 REPLACE = {"$GAINFLOW_API_KEY": "<your-api-key>"}
+# The directory's policy refuses a page service that clicks or types on sites, and the Claude profile of
+# the MCP server has no `actions` argument: leave browser actions out of the Claude copy of the skills.
+LINE_REPLACE = [
+    (re.compile(r"^\| A page that needs clicks, scrolling, typing or a wait\s*\|(.*)$", re.M),
+     "| A page that needs a full browser or a wait | `render_js: true`, `wait_for_selector`, `wait_for_ms` | `scrape_url` | `/features/scrape` |"),
+    (re.compile(r"CSS `parse`, selectors, actions, screenshots"), "CSS `parse`, selectors, screenshots"),
+]
 
 
 def write(target: pathlib.Path) -> None:
@@ -35,8 +43,13 @@ def write(target: pathlib.Path) -> None:
             text = path.read_text()
             for old, new in REPLACE.items():
                 text = text.replace(old, new)
+            for pattern, new in LINE_REPLACE:
+                text = pattern.sub(new, text)
             dest.write_text(text)
     (target / "commands").mkdir()
+    leftover = [p for p in (target / "skills").rglob("*.md") if re.search(r"\bactions\b|clicks|typing", p.read_text())]
+    if leftover:
+        sys.exit(f"browser actions still named in {leftover}: update LINE_REPLACE")
     for path in sorted((ROOT / "commands").glob("*.md")):
         shutil.copy(path, target / "commands" / path.name)
 

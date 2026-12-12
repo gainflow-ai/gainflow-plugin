@@ -60,7 +60,7 @@ Choose the narrowest call that returns what the task needs. REST paths are on `h
 | Fields described in words or a JSON Schema (+4 credits)     | `extract: {"prompt", "schema"}`                                                | `scrape_url`                                     | `/features/scrape`       |
 | Main text only, or only some parts of a page                | `only_main_content` (default `true`), `include_selectors`, `exclude_selectors` | `scrape_url`                                     | `/features/scrape`       |
 | A long page within a token budget                           | `max_tokens` (100 to 200,000); the answer says `meta.truncated`                | `scrape_url`                                     | `/features/scrape`       |
-| A page that needs clicks, scrolling, typing or a wait       | `render_js: true`, `wait_for_selector`, `wait_for_ms`, `actions` (up to 10)    | `scrape_url`                                     | `/features/scrape`       |
+| A page that needs a full browser or a wait | `render_js: true`, `wait_for_selector`, `wait_for_ms` | `scrape_url` | `/features/scrape` |
 | A full-page screenshot                                      | `formats: ["screenshot"]`, `screenshot_full_page: true`                        | `scrape_url`                                     | `/features/scrape`       |
 | A scanned PDF                                               | `ocr: "auto"` (default, 20 pages) or `"force"` (50), +1 credit a page          | `scrape_url`                                     | `/features/scrape`       |
 | A page as readers in one country see it                     | `country: "DE"` (ISO 3166-1 alpha-2)                                           | `scrape_url`                                     | `/features/scrape`       |
@@ -167,7 +167,7 @@ Every paid answer reports `meta.credits_used` and `meta.credits_remaining` (also
 | Scrape a page or PDF, live or from cache                      | 1, 2 for more complex pages (picked automatically)                          |
 | `extract` on a scrape                                         | +4                                                                          |
 | PDF OCR, when it runs                                         | +1 a page                                                                   |
-| CSS `parse`, selectors, actions, screenshots                  | 0 extra                                                                     |
+| CSS `parse`, selectors, screenshots                  | 0 extra                                                                     |
 | Search                                                        | 2, +1 for each result read with `scrape_options`                            |
 | Map a site                                                    | 1                                                                           |
 | Batch or crawl                                                | 1 per page the site answers, 2 for more complex pages                       |
