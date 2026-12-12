@@ -1,0 +1,53 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gainflow",
+  "version": "1.1.0",
+  "description": "Web data for AI: scrape pages and PDFs, search, map and crawl sites, get brand kits with KYB profiles, and watch pages for changes.",
+  "author": {
+    "name": "Gainflow"
+  },
+  "keywords": [
+    "web scraping",
+    "scrape",
+    "markdown",
+    "web search",
+    "crawl",
+    "brand kit",
+    "logo",
+    "kyb",
+    "mcc",
+    "page monitoring"
+  ],
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "interface": {
+        "displayName": "Gainflow",
+        "shortDescription": "Live web pages, brand kits and page monitors",
+        "longDescription": "Gainflow reads public web pages and PDFs as they are right now and returns clean Markdown or the JSON fields you name. It searches the web, maps and crawls sites, returns a company's brand kit (logo, colors, fonts, a ready DESIGN.md) with a KYB profile and merchant codes, and watches pages so you hear when a price, a stock line or a release changes.",
+        "developerName": "Gainflow",
+        "category": "Productivity",
+        "capabilities": [
+          "Read web pages",
+          "Web search",
+          "Site crawling",
+          "Brand kits",
+          "KYB and merchant codes",
+          "Page monitoring"
+        ],
+        "websiteURL": "https://gainflow.ai",
+        "privacyPolicyURL": "https://gainflow.ai/privacy",
+        "termsOfServiceURL": "https://gainflow.ai/terms",
+        "supportURL": "https://docs.gainflow.ai/support",
+        "defaultPrompt": [
+          "Use Gainflow to get the brand kit and merchant codes for gainflow.ai",
+          "Use Gainflow to read https://gainflow.ai/pricing and list every plan with its price",
+          "Use Gainflow to watch https://gainflow.ai/pricing and tell me when a price changes"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      }
+    }
+  }
+}
