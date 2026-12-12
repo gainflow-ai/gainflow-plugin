@@ -1,7 +1,7 @@
 {
   "name": "gainflow",
   "displayName": "Gainflow",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Live web data in Claude: read pages and PDFs as they are now, compare what competitors charge, brief yourself on a company, get a brand's logo, colors, fonts and DESIGN.md, search the web, crawl sites and watch a page for changes. Sign in with your Gainflow account on first use; no API key to paste.",
   "author": {
     "name": "Gainflow",
@@ -10,7 +10,17 @@
   "repository": "https://github.com/gainflow-ai/gainflow-plugin",
   "homepage": "https://gainflow.ai",
   "license": "MIT",
-  "keywords": ["gainflow", "web data", "scraping", "web search", "brand kit", "design.md", "pricing", "company research", "monitoring"],
+  "keywords": [
+    "gainflow",
+    "web data",
+    "scraping",
+    "web search",
+    "brand kit",
+    "design.md",
+    "pricing",
+    "company research",
+    "monitoring"
+  ],
   "privacyPolicyUrl": "https://gainflow.ai/privacy",
-  "icon": "./assets/logo.png"
+  "icon": "./.claude-plugin/icon.png"
 }
