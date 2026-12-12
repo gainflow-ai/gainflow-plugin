@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 (2026-12-12)
+
+- The Claude copy of the `gainflow` skill leaves out browser actions (clicks, scrolling, typing): the Claude directory's policy refused 1.2.1 as "a page service that signs in, clicks or types", and the Claude profile of the MCP server has no `actions` argument either. `build-claude-plugin.py` fails if a skill names them again.
+
 ## 1.2.1 (2026-12-12)
 
 - The Claude plugin lives in `claude/`, built by `scripts/build-claude-plugin.py` from `claude-src/`, `skills/` and the Markdown commands: Anthropic's directory accepts only Markdown, JSON and images in a plugin folder, so the repository root (scripts, workflows, Gemini commands) cannot be submitted. API key examples there use `<your-api-key>`. The marketplace entry points to `./claude`; `validate.py` fails when `claude/` is out of date.
