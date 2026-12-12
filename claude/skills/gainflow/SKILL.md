@@ -25,7 +25,7 @@ Pick the first row that matches:
 | Situation                                                    | Do this                                                                                           |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | Gainflow MCP tools (`scrape_url` ...) are in your tools      | Use them. The server signs the user in with OAuth in the browser; no key is needed.               |
-| `GAINFLOW_API_KEY` is set                                    | Send `Authorization: Bearer YOUR_API_KEY`. Check it with the free `GET /v1/account/balance`. |
+| `GAINFLOW_API_KEY` is set                                    | Send `Authorization: Bearer <your-api-key>`. Check it with the free `GET /v1/account/balance`. |
 | No key, and the task needs the API or code that will ship    | Ask the user for a key, as below.                                                                 |
 | The user wants Gainflow in Claude, ChatGPT or a coding agent | Connect the MCP server: `https://docs.gainflow.ai/connect-ai-apps`.                               |
 
@@ -45,7 +45,7 @@ Every data endpoint needs a key or an OAuth sign-in. Only these answer without o
 
 ```bash
 curl -sS https://api.gainflow.ai/v1/account/balance \
-  -H "Authorization: Bearer YOUR_API_KEY"
+  -H "Authorization: Bearer <your-api-key>"
 ```
 
 ## Pick the call by the job
@@ -107,7 +107,7 @@ Choose the narrowest call that returns what the task needs. REST paths are on `h
 claude mcp add --scope user --transport http gainflow https://mcp.gainflow.ai/mcp
 ```
 
-Then run `/mcp` to sign in. Where there is no browser (CI, servers), send the key instead: `--header "Authorization: Bearer YOUR_API_KEY"`. Claude and ChatGPT install Gainflow from their own directories; any other client that supports remote MCP over HTTP needs only the URL. Setup for each app: [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
+Then run `/mcp` to sign in. Where there is no browser (CI, servers), send the key instead: `--header "Authorization: Bearer <your-api-key>"`. Claude and ChatGPT install Gainflow from their own directories; any other client that supports remote MCP over HTTP needs only the URL. Setup for each app: [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
 
 The server has 23 tools: `scrape_url`, `search_web`, `map_site`, `lookup_brand`, `lookup_brands_batch`, `create_batch`, `get_batch`, `cancel_batch`, `create_crawl`, `get_crawl`, `cancel_crawl`, `list_monitor_recipes`, `resolve_monitor_recipe`, `preview_monitor_page`, `create_monitor`, `list_monitors`, `get_monitor`, `update_monitor`, `run_monitor`, `list_monitor_events`, `delete_monitor`, `get_account_balance` and `get_account_usage`. Details: [MCP tools](https://docs.gainflow.ai/mcp-tools). A tool error comes back as text that starts with a stable code, such as `INSUFFICIENT_CREDITS`.
 

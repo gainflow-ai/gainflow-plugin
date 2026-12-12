@@ -17,7 +17,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "claude"
 # The directory refuses plugins that read a credential from the user's machine; the docs show a placeholder.
-REPLACE = {"$GAINFLOW_API_KEY": "YOUR_API_KEY"}
+REPLACE = {"$GAINFLOW_API_KEY": "<your-api-key>"}
 
 
 def write(target: pathlib.Path) -> None:
