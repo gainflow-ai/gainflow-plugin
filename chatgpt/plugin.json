@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gainflow",
   "version": "1.1.1",
-  "description": "Web data for AI: scrape pages and PDFs, search, map and crawl sites, get brand kits with KYB profiles, and watch pages for changes.",
+  "description": "Live web pages, prices, company briefs and brand kits for ChatGPT.",
   "author": {
     "name": "Gainflow"
   },
@@ -24,25 +24,25 @@
       "interface": {
         "displayName": "Gainflow",
         "shortDescription": "Live web pages and brand data",
-        "longDescription": "Gainflow reads public web pages and PDFs as they are right now and returns clean text or exactly the fields you name. Ask what a competitor charges and get one table from their live pricing page. Get a company's brand kit (logo, colors, fonts) or a ready DESIGN.md so your coding agent, deck or document matches it. Get a one-screen brief on a company before a call, with its products, pricing, industry codes (MCC, NAICS) and what is new. It also searches the web, maps and crawls sites, and can watch a page and tell you when it changes.",
+        "longDescription": "Gainflow reads web pages and PDFs as they are right now and turns them into clean text or tables. Ask what competitors charge today, get a brief on a company before a call, or pull a brand's logo, colors and fonts. It also searches the web, crawls whole sites and can watch a page for changes.",
         "developerName": "Gainflow",
         "category": "Productivity",
         "capabilities": [
-          "Live prices and plans",
-          "Brand kits and DESIGN.md",
+          "Live prices",
           "Company briefs",
-          "Pages and PDFs as tables",
+          "Brand kits",
+          "Page and PDF reading",
           "Web search",
-          "Page monitoring"
+          "Change monitoring"
         ],
         "websiteURL": "https://gainflow.ai",
         "privacyPolicyURL": "https://gainflow.ai/privacy",
         "termsOfServiceURL": "https://gainflow.ai/terms",
         "supportURL": "https://docs.gainflow.ai/support",
         "defaultPrompt": [
-          "Based on my recent chats, use Gainflow to pull live data from the web that moves one of my projects forward today",
-          "Based on what you know about my work, use Gainflow to show what my competitors charge right now, in one table",
-          "Use Gainflow to brief me on a company I'm working with, based on what you know about my work"
+          "What do my competitors charge right now? Use Gainflow.",
+          "Get my company's logo, colors and fonts. Use Gainflow.",
+          "Brief me on a company I'm meeting this week. Use Gainflow."
         ],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png"
