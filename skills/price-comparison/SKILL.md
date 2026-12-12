@@ -14,3 +14,5 @@ Return one table built from the pricing pages as they are today, never from memo
 5. Add two or three lines on what stands out: the cheapest way to start, where limits bite, what only one vendor offers.
 
 Each page read costs credits from the user's Gainflow balance; say the total at the end. If a pricing page could not be read, say so and name the page.
+
+Write tables in standard Markdown with a separator row of plain hyphens (`| --- | --- |`), never other dash characters, so they render.

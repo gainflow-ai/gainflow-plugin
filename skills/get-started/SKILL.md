@@ -43,7 +43,7 @@ Run the smallest set of calls that produces the result, usually one or two, then
 - **Current docs:** `map_site` with a search word, or `search_web` limited to the docs domain, then `scrape_url` on the right page. Quote the lines you used.
 - **Who is this business:** `lookup_brand` with `"kyb"` in `include`.
 
-Search snippets can be days or months old, so take prices, stock and other fast-changing facts from the page itself, never from a snippet. If a page could not be read, say so plainly and offer the next best source. Do not invent values to fill a table.
+Write tables in standard Markdown: a header row, then a separator row made of plain hyphens and pipes (`| --- | --- |`), never dashes of any other kind, or the table will not render. Search snippets can be days or months old, so take prices, stock and other fast-changing facts from the page itself, never from a snippet. If a page could not be read, say so plainly and offer the next best source. Do not invent values to fill a table.
 
 ## 4. Nothing that keeps spending
 
