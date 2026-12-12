@@ -1,0 +1,15 @@
+{
+  "name": "gainflow",
+  "description": "Gainflow's official plugin: hosted MCP server and skills for live web data.",
+  "owner": {
+    "name": "Gainflow",
+    "url": "https://gainflow.ai"
+  },
+  "plugins": [
+    {
+      "name": "gainflow",
+      "source": "./",
+      "description": "Live web data in Claude: pages and PDFs as they are now, competitor prices, company briefs, brand kits with DESIGN.md, web search, crawls and page monitors."
+    }
+  ]
+}
