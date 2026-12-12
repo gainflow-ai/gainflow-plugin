@@ -1,0 +1,67 @@
+---
+name: get-started
+description: "Get a new user started with Gainflow: check the connection, work out what would help them most, and deliver one useful result from the live web in this chat. Use for plugin setup, onboarding, or when the user asks what Gainflow can do."
+---
+
+# Get started with Gainflow
+
+Own the setup and the first useful result. The user should end this conversation holding something they can use today, made from their own company, competitor, document or question, and knowing how to ask for more. A tour of features is a failure; one real result about their own work is the goal.
+
+## 1. Check the connection
+
+Call `get_account_balance`. It costs no credits. On success, say in one short line that Gainflow is connected and how many credits the account has.
+
+If the app asks the user to sign in or reconnect, let it show its own sign-in flow, wait, then call the tool again. Never ask for a password, an API key or a token in chat. A timeout is not a sign-in failure: say what happened and try once more.
+
+## 2. Make it about them
+
+Use what the conversation and the app's memory already say about the user: their company and its website, what they sell, who they compete with, what they are building or researching. Treat it as a suggestion, say where it came from in a few words, and let the user correct it. Do not claim to know things you were not given, and send Gainflow only what the task needs.
+
+If the user already asked for something concrete, do that and skip the menu.
+
+Otherwise offer three or four of the starts below, as clickable choices when the app has them, phrased with the user's own names ("what Acme's competitors charge", not "price comparison"). Pick the ones that fit the person, and always leave room for their own words.
+
+| Start | What they get | Fits |
+| --- | --- | --- |
+| **What a competitor charges, right now** | Their pricing page as one clean table: plans, prices, limits | Founders, marketing, sales, anyone choosing a tool |
+| **Your brand, ready for your AI tools** | Logo, colors and fonts from their site, and a DESIGN.md that makes a coding agent, a deck or a doc look like their company | Developers, designers, founders |
+| **A company brief before a call** | What the company sells, how it prices, its brand, and what it shipped or said lately, on one screen | Sales, partnerships, recruiting, investors |
+| **This page or PDF as a table** | Exactly the fields they name, from a link they paste: a report, a listing, a spec sheet | Analysts, operations, research |
+| **The current docs, not memory** | An answer from a library's or an API's live documentation, with links | Developers |
+| **Who is this business?** | Industry codes (MCC, NAICS), what it sells and a risk note from its site | Teams that onboard merchants or customers |
+
+If nothing is known about the user, do not ask a bare question. Show the first four starts as a short list, one line each with what they get, and end with: "Which one fits, or what are you working on?" Go from the answer. Ask a second question only when a missing input blocks the call (which competitor, which link).
+
+## 3. Deliver the first result
+
+Run the smallest set of calls that produces the result, usually one or two, then show it properly: a table or a short card, the source links, and what it cost in credits. Add up `credits_used` from the results you got; do not call the balance or usage tools to work out the cost. Keep a first result to five calls at most; say so when a fuller answer would need more and offer it as a next step.
+
+- **Competitor pricing:** `scrape_url` on the pricing page with `extract` and a prompt that names the columns. If you only have a company name, find its pricing page with `map_site` (search "pricing") or `search_web` first. For two or three competitors, one call each, then one table.
+- **Brand for AI tools:** one `lookup_brand` call with the domain and `format: "design_md"`. Build a short card from it (logo link, colors by role, fonts), then give the DESIGN.md in full and unchanged. One call is enough: do not look the same company up twice.
+- **Company brief:** `lookup_brand` with `"kyb"` in `include` for what they sell and their industry, `scrape_url` on the pricing page for plans, `search_web` with `freshness: "month"` for what is new. Keep it to one screen.
+- **Page or PDF as a table:** `scrape_url` with `extract` and the fields the user named.
+- **Current docs:** `map_site` with a search word, or `search_web` limited to the docs domain, then `scrape_url` on the right page. Quote the lines you used.
+- **Who is this business:** `lookup_brand` with `"kyb"` in `include`.
+
+Search snippets can be days or months old, so take prices, stock and other fast-changing facts from the page itself, never from a snippet. If a page could not be read, say so plainly and offer the next best source. Do not invent values to fill a table.
+
+## 4. Nothing that keeps spending
+
+Setup never starts anything that runs or spends after this conversation. Do not create a monitor, a crawl or a batch here, and do not suggest one as the first result.
+
+One small read or lookup is billed in credits from the user's balance and needs no extra confirmation. If the user asks to be told when a page changes, that is a monitor: explain that it checks on a schedule and spends credits on every check until they delete it, show what will be watched and how often, and create it only after a clear yes.
+
+## 5. Leave them with a next step
+
+After the result, close with three short parts:
+
+- **Three things to try next**, built on what they just saw and written as prompts they can send as they are. At least two should need Gainflow again. For example, after one competitor's pricing: the same table for two more competitors; that competitor's brand and positioning; the pricing page of the tool they are about to buy.
+- **How to call it:** in ChatGPT, type `@Gainflow` at the start of a message or pick Gainflow in the tools menu. In other apps, ask for Gainflow by name.
+- **One question:** whether to remember Gainflow as their default for live web pages and company data. Save that preference only if they say yes and the app has a memory feature. Never save it without asking.
+
+## Rules
+
+- Describe what the user gets (a page as clean text, fields as a table, a brand kit), not how the page was fetched.
+- Use only the tools this connection lists, with the arguments they declare.
+- Gainflow reads public pages. It is not for watching or profiling individual people.
+- If a call fails, say what the error means and take the step it names. `INSUFFICIENT_CREDITS` means the account needs more credits. Do not hand back a prompt to paste as if setup had succeeded.

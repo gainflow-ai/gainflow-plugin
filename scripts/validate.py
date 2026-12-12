@@ -86,9 +86,43 @@ for name in sorted(gemini_commands):
     if not data.get("description") or "{{args}}" not in data.get("prompt", ""):
         fail(f"{path.relative_to(ROOT)}: needs a description and a prompt with {{{{args}}}}")
 
+# The ChatGPT and Codex package (chatgpt/, zipped by scripts/build-chatgpt-plugin.py).
+APP_ID = "asdk_app_6b167d26d7208191b0f874724f448086"
+chatgpt = load_json("chatgpt/plugin.json")
+openai = chatgpt.get("extensions", {}).get("com.openai", {})
+interface = openai.get("interface", {})
+if chatgpt.get("name") != "gainflow" or chatgpt.get("version") != gemini.get("version"):
+    fail("chatgpt/plugin.json must be named gainflow and share the version of the other manifests")
+onboarding = openai.get("onboardingSkill", "")
+if not onboarding.startswith("./skills/") or not (ROOT / onboarding).exists():
+    fail("chatgpt/plugin.json: onboardingSkill must point at a packaged skills/<name>/SKILL.md")
+started = front_matter(ROOT / "skills/get-started/SKILL.md")
+if started.get("name") != "get-started" or not started.get("description"):
+    fail("skills/get-started/SKILL.md needs name: get-started and a description")
+prompts = interface.get("defaultPrompt") or []
+if not 1 <= len(prompts) <= 3 or not all("Gainflow" in prompt for prompt in prompts):
+    fail("chatgpt/plugin.json: one to three starter prompts, each naming Gainflow")
+for key in ("displayName", "shortDescription", "longDescription", "privacyPolicyURL", "termsOfServiceURL"):
+    if not interface.get(key):
+        fail(f"chatgpt/plugin.json: interface.{key} is required")
+for key in ("logo", "composerIcon"):
+    if not (ROOT / interface.get(key, "missing")).exists():
+        fail(f"chatgpt/plugin.json: interface.{key} must be a file in this repository")
+if load_json("chatgpt/.app.json").get("apps", {}).get("gainflow", {}).get("id") != APP_ID:
+    fail(f"chatgpt/.app.json: apps.gainflow.id must be {APP_ID}")
+chatgpt_server = load_json("chatgpt/mcp.json").get("mcpServers", {}).get("gainflow", {})
+if chatgpt_server.get("url") != MCP_URL:
+    fail(f"chatgpt/mcp.json: mcpServers.gainflow.url must be {MCP_URL}")
+
 # The skill is a verbatim copy of gainflow.ai/skill.md and is checked where it is written.
 own_copy = [ROOT / "README.md", ROOT / "GEMINI.md", ROOT / "CHANGELOG.md", ROOT / "gemini-extension.json",
-            ROOT / ".cursor-plugin/plugin.json", *(ROOT / "rules").glob("*.mdc"), *(ROOT / "commands").rglob("*.*")]
+            ROOT / ".cursor-plugin/plugin.json", *(ROOT / "rules").glob("*.mdc"), *(ROOT / "commands").rglob("*.*"),
+            *(path for path in (ROOT / "skills").glob("*/SKILL.md") if path.parent.name != "gainflow"),
+            ROOT / "chatgpt/plugin.json"]
+for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
+    fields = front_matter(path)
+    if fields.get("name") != path.parent.name or not fields.get("description"):
+        fail(f"{path.relative_to(ROOT)}: name must be {path.parent.name} and a description is required")
 for path in own_copy:
     text = path.read_text()
     if BANNED.search(text):

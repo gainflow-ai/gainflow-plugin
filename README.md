@@ -28,9 +28,21 @@ git clone https://github.com/gainflow-ai/gainflow-plugin ~/.cursor/plugins/local
 
 Then run **Developer: Reload Window** and open **Customize** to check that the Gainflow MCP server, skill, rule and commands are there. Grok Build asks you to sign in the first time it calls a Gainflow tool.
 
+### ChatGPT and Codex
+
+Install [Gainflow from the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b167d26d7208191b0f874724f448086). After installing, run the setup the app offers: it starts the `get-started` skill, which checks the connection and gets you a first result. Later, type `@Gainflow` at the start of a message.
+
+The package OpenAI reviews is built from `chatgpt/`, `skills/` and `assets/`:
+
+```bash
+python3 scripts/build-chatgpt-plugin.py
+```
+
+It writes `dist/gainflow-chatgpt-plugin.zip`, uploaded as a new version at [platform.openai.com/plugins](https://platform.openai.com/plugins).
+
 ### Other apps
 
-Claude, ChatGPT, Claude Code, Codex, OpenCode and any client that supports remote MCP servers over HTTP: see [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
+Claude, Claude Code, OpenCode and any client that supports remote MCP servers over HTTP: see [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
 
 ## Sign in
 
@@ -52,6 +64,8 @@ A server in your own settings takes precedence over the one from the extension. 
 | MCP server `gainflow` | `gemini-extension.json` | `mcp.json` | 23 tools: `scrape_url`, `search_web`, `map_site`, crawls, batches, `lookup_brand`, monitors, credits |
 | Context | `GEMINI.md` | `rules/gainflow.mdc` | Which tool to pick for which job |
 | Skill `gainflow` | `skills/gainflow` | `skills/gainflow` | The REST API and SDKs, for when you write code against Gainflow |
+| Skill `get-started` | `skills/get-started` | `skills/get-started` | Setup: checks the connection, asks what you need once, delivers a first result |
+| Skills `price-comparison`, `brand-kit`, `company-brief` | `skills/` | `skills/` | Live pricing tables, brand kits with DESIGN.md, one-screen company briefs |
 | Commands | `/gainflow:read-page`, `/gainflow:search-web`, `/gainflow:brand-kit`, `/gainflow:watch-page` | `/read-page`, `/search-web`, `/brand-kit`, `/watch-page` | Ready prompts for the most common jobs |
 
 The skill is a copy of [gainflow.ai/skill.md](https://gainflow.ai/skill.md); a daily workflow copies it again when it changes.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (2026-12-12)
+
+- New `get-started` skill: checks the connection, offers starts that fit the user (a competitor's live pricing as a table, their brand as a DESIGN.md, a company brief before a call, a page or PDF as a table, current docs, a merchant check), delivers one real result and says how to call Gainflow next time. It never starts a monitor, a crawl or a batch during setup and asks before saving a preference.
+- Three job skills: `price-comparison`, `brand-kit` and `company-brief`.
+- ChatGPT and Codex package in `chatgpt/` (Agent Plugins layout): the hosted MCP server, the skills, three starter prompts and `get-started` as the setup skill. `scripts/build-chatgpt-plugin.py` zips it for upload.
+- Tested with GPT-6.2 and Claude Sonnet 5.5 against the live Gainflow tools in six first-run scenarios before release.
+
 ## 1.0.1 (2026-12-11)
 
 - The `gainflow` skill is now version 2.0 from https://gainflow.ai/skill.md: a task table, getting an API key, credits and budgets, errors and retries, and a checklist for the end of a task.
