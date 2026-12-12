@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-12)
+
+- ChatGPT package: no `.app.json` (OpenAI refuses packages that reference an app; the MCP server URL is enough) and a subtitle of 30 characters or fewer, both from the review portal's findings.
+
 ## 1.1.0 (2026-12-12)
 
 - New `get-started` skill: checks the connection, offers starts that fit the user (a competitor's live pricing as a table, their brand as a DESIGN.md, a company brief before a call, a page or PDF as a table, current docs, a merchant check), delivers one real result and says how to call Gainflow next time. It never starts a monitor, a crawl or a batch during setup and asks before saving a preference.

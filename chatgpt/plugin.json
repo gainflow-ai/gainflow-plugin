@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gainflow",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Web data for AI: scrape pages and PDFs, search, map and crawl sites, get brand kits with KYB profiles, and watch pages for changes.",
   "author": {
     "name": "Gainflow"
@@ -20,11 +20,10 @@
   ],
   "extensions": {
     "com.openai": {
-      "apps": "./.app.json",
       "onboardingSkill": "./skills/get-started/SKILL.md",
       "interface": {
         "displayName": "Gainflow",
-        "shortDescription": "Live company and web data: prices, brands, pages",
+        "shortDescription": "Live web pages and brand data",
         "longDescription": "Gainflow reads public web pages and PDFs as they are right now and returns clean text or exactly the fields you name. Ask what a competitor charges and get one table from their live pricing page. Get a company's brand kit (logo, colors, fonts) or a ready DESIGN.md so your coding agent, deck or document matches it. Get a one-screen brief on a company before a call, with its products, pricing, industry codes (MCC, NAICS) and what is new. It also searches the web, maps and crawls sites, and can watch a page and tell you when it changes.",
         "developerName": "Gainflow",
         "category": "Productivity",
