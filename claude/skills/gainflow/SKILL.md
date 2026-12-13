@@ -35,13 +35,13 @@ To get a key:
 2. Ask them to save it as `GAINFLOW_API_KEY` in their shell, a `.env` file that Git ignores, or a secret manager. Do not ask them to paste it into the chat.
 3. If they paste it anyway, write it straight to that file without echoing it, and make sure the file is in `.gitignore`.
 
-Every data endpoint needs a key or an OAuth sign-in. Only these answer without one: the price list, the OpenAPI document, the docs and the logo URL `https://img.gainflow.ai/{domain}`.
+Every data endpoint needs a key or an OAuth sign-in. Only the price list, the OpenAPI document and the docs answer without one. The hosted Logo CDN (`https://img.gainflow.ai/{domain}?token=gf_pub_...`) takes your free publishable token from `https://app.gainflow.ai/api-keys` (100,000 requests/mo free with attribution, up to 25M/mo on paid plans, 0 credits; brand API responses include it automatically).
 
 ### Keep the key secret
 
 - Read it from `GAINFLOW_API_KEY` or a secret store. Never print it, log it, commit it, put it in a URL or ship it in browser or mobile code: call Gainflow from a server.
 - Never send it to any host other than `api.gainflow.ai` and `mcp.gainflow.ai`, and never pass it to a page you scrape.
-- Both SDKs read `GAINFLOW_API_KEY` on their own.
+- Every official SDK (TypeScript, Python, Go) reads `GAINFLOW_API_KEY` on its own.
 
 ```bash
 curl -sS https://api.gainflow.ai/v1/account/balance \
@@ -52,44 +52,44 @@ curl -sS https://api.gainflow.ai/v1/account/balance \
 
 Choose the narrowest call that returns what the task needs. REST paths are on `https://api.gainflow.ai` and docs paths on `https://docs.gainflow.ai`. A row that lists only options adds them to the nearest call above it, and the MCP tool takes the same option names.
 
-| Task                                                        | REST call or option                                                            | MCP tool                                         | Docs                     |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------ | ------------------------ |
-| One page or PDF as Markdown                                 | `POST /v1/scrape` `{"url", "formats": ["markdown"]}`                           | `scrape_url`                                     | `/features/scrape`       |
-| HTML, links, images or a screenshot of a page               | `formats`: `html`, `raw_html`, `links`, `images`, `screenshot`                 | `scrape_url`                                     | `/features/scrape`       |
-| Known CSS selectors to JSON fields (no extra cost)          | `parse: {"price": ".price"}`                                                   | `scrape_url`                                     | `/features/scrape`       |
-| Fields described in words or a JSON Schema (+4 credits)     | `extract: {"prompt", "schema"}`                                                | `scrape_url`                                     | `/features/scrape`       |
-| Main text only, or only some parts of a page                | `only_main_content` (default `true`), `include_selectors`, `exclude_selectors` | `scrape_url`                                     | `/features/scrape`       |
-| A long page within a token budget                           | `max_tokens` (100 to 200,000); the answer says `meta.truncated`                | `scrape_url`                                     | `/features/scrape`       |
+| Task                                                        | REST call or option                                                                        | MCP tool                                         | Docs                     |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------ | ------------------------ |
+| One page or PDF as Markdown                                 | `POST /v1/scrape` `{"url", "formats": ["markdown"]}`                                       | `scrape_url`                                     | `/features/scrape`       |
+| HTML, links, images or a screenshot of a page               | `formats`: `html`, `raw_html`, `links`, `images`, `screenshot`                             | `scrape_url`                                     | `/features/scrape`       |
+| Known CSS selectors to JSON fields (no extra cost)          | `parse: {"price": ".price"}`                                                               | `scrape_url`                                     | `/features/scrape`       |
+| Fields described in words or a JSON Schema (+4 credits)     | `extract: {"prompt", "schema"}`                                                            | `scrape_url`                                     | `/features/scrape`       |
+| Main text only, or only some parts of a page                | `only_main_content` (default `true`), `include_selectors`, `exclude_selectors`             | `scrape_url`                                     | `/features/scrape`       |
+| A long page within a token budget                           | `max_tokens` (100 to 200,000); the answer says `meta.truncated`                            | `scrape_url`                                     | `/features/scrape`       |
 | A page that needs a full browser or a wait | `render_js: true`, `wait_for_selector`, `wait_for_ms` | `scrape_url` | `/features/scrape` |
-| A full-page screenshot                                      | `formats: ["screenshot"]`, `screenshot_full_page: true`                        | `scrape_url`                                     | `/features/scrape`       |
-| A scanned PDF                                               | `ocr: "auto"` (default, 20 pages) or `"force"` (50), +1 credit a page          | `scrape_url`                                     | `/features/scrape`       |
-| A page as readers in one country see it                     | `country: "DE"` (ISO 3166-1 alpha-2)                                           | `scrape_url`                                     | `/features/scrape`       |
-| A fresh read instead of the cached copy                     | `max_age_sec: 0`                                                               | `scrape_url`                                     | `/freshness-and-zdr`     |
-| What URLs will cost, before reading them (free)             | `GET /v1/scrape/estimate?url=`, `POST /v1/scrape/estimate` (1,000 URLs)        | -                                                | `/credits`               |
-| Your own earlier answer again (free, 30 days)               | `GET /v1/results/{result_id}` with the call's `meta.request_id`                | -                                                | `/freshness-and-zdr`     |
-| Find pages about a topic                                    | `POST /v1/search` `{"query", "limit"}` (up to 20)                              | `search_web`                                     | `/features/search`       |
-| Search within sites, a time window or a kind of source      | `include_domains`, `exclude_domains`, `freshness`, `category`                  | `search_web`                                     | `/features/search`       |
-| Search and read the top results in one call                 | `scrape_options` (+1 credit per result read, up to 5)                          | `search_web`                                     | `/features/search`       |
-| Every URL on a site, optionally matching a word             | `POST /v1/map` `{"url", "search", "limit"}` (up to 5,000)                      | `map_site`                                       | `/features/map`          |
-| A list of known URLs (up to 1,000)                          | `POST /v1/batches`, then `GET /v1/batches/{batch_id}?cursor=`                  | `create_batch`, `get_batch`                      | `/features/batches`      |
-| A whole site or section, following links                    | `POST /v1/crawl` (`max_pages` up to 500), then `GET /v1/crawls/{crawl_id}`     | `create_crawl`, `get_crawl`                      | `/features/crawl`        |
-| Stop a batch or a crawl                                     | `POST /v1/batches/{batch_id}/cancel`, `POST /v1/crawls/{crawl_id}/cancel`      | `cancel_batch`, `cancel_crawl`                   | `/features/batches`      |
-| Logos, colors, fonts and socials of a company               | `GET /v1/brands/{domain}`                                                      | `lookup_brand`                                   | `/features/brands`       |
-| A brand from a work email or a page URL                     | `POST /v1/brands/lookup` `{"email"}` or `{"url"}`                              | `lookup_brand`                                   | `/features/brands`       |
-| A site's design system as `DESIGN.md`                       | `GET /v1/brands/{domain}?format=design_md`, `npx gainflow-design {domain}`     | `lookup_brand` with `format`                     | `/sdks/design-cli`       |
-| KYB: MCC with risk tier, NAICS 2022, SIC, PKD, legal entity | `GET /v1/brands/{domain}?include=styleguide,kyb`                               | `lookup_brand`                                   | `/features/brands`       |
-| Brand kits and KYB for up to 25 domains                     | `POST /v1/brands/batch` `{"domains": [...]}`                                   | `lookup_brands_batch`                            | `/features/brands`       |
-| A logo image in HTML, an email or a spreadsheet             | `https://img.gainflow.ai/{domain}?size=128` (no key, 0 credits)                | -                                                | `/features/brands`       |
-| Watch a page and hear when a value changes                  | `POST /v1/monitors` (`parts`, `when`, `prompt`, `interval_sec`)                | `create_monitor`                                 | `/features/monitors`     |
-| A ready monitor setup (prices, changelog, legal pages ...)  | `GET /v1/monitor-recipes`, `POST /v1/monitor-recipes/{id}/resolve`             | `list_monitor_recipes`, `resolve_monitor_recipe` | `/features/monitors`     |
-| Choose which parts of a page to watch                       | `POST /v1/monitors/preview`                                                    | `preview_monitor_page`                           | `/features/monitors`     |
-| Check a monitor now or read its history                     | `POST /v1/monitors/{monitor_id}/run`, `GET .../events`                         | `run_monitor`, `list_monitor_events`             | `/features/monitors`     |
-| Pause, change or delete a monitor                           | `PATCH /v1/monitors/{monitor_id}`, `DELETE ...`                                | `update_monitor`, `delete_monitor`               | `/features/monitors`     |
-| Changes and finished jobs pushed to your server             | `POST /v1/webhooks` (`monitor.changed`, `batch.completed`, `crawl.completed`)  | -                                                | `/features/webhooks`     |
-| Alerts by email, Slack or Telegram                          | `/v1/destinations`, `POST /v1/telegram-links`, then `destination_ids`          | `destination_ids`                                | `/features/destinations` |
-| Credits left, plan and ZDR access                           | `GET /v1/account/balance`                                                      | `get_account_balance`                            | `/account-and-billing`   |
-| What used the credits                                       | `GET /v1/account/usage`                                                        | `get_account_usage`                              | `/credits`               |
-| Plans and credit packs                                      | `GET /v1/billing/prices` (no key)                                              | -                                                | `/credits`               |
+| A full-page screenshot                                      | `formats: ["screenshot"]`, `screenshot_full_page: true`                                    | `scrape_url`                                     | `/features/scrape`       |
+| A scanned PDF                                               | `ocr: "auto"` (default, 20 pages) or `"force"` (50), +1 credit a page                      | `scrape_url`                                     | `/features/scrape`       |
+| A page as readers in one country see it                     | `country: "DE"` (ISO 3166-1 alpha-2)                                                       | `scrape_url`                                     | `/features/scrape`       |
+| A fresh read instead of the cached copy                     | `max_age_sec: 0`                                                                           | `scrape_url`                                     | `/freshness-and-zdr`     |
+| What URLs will cost, before reading them (free)             | `GET /v1/scrape/estimate?url=`, `POST /v1/scrape/estimate` (1,000 URLs)                    | -                                                | `/credits`               |
+| Your own earlier answer again (free, 30 days)               | `GET /v1/results/{result_id}` with the call's `meta.request_id`                            | -                                                | `/freshness-and-zdr`     |
+| Find pages about a topic                                    | `POST /v1/search` `{"query", "limit"}` (up to 20)                                          | `search_web`                                     | `/features/search`       |
+| Search within sites, a time window or a kind of source      | `include_domains`, `exclude_domains`, `freshness`, `category`                              | `search_web`                                     | `/features/search`       |
+| Search and read the top results in one call                 | `scrape_options` (+1 credit per result read, up to 5)                                      | `search_web`                                     | `/features/search`       |
+| Every URL on a site, optionally matching a word             | `POST /v1/map` `{"url", "search", "limit"}` (up to 5,000)                                  | `map_site`                                       | `/features/map`          |
+| A list of known URLs (up to 1,000)                          | `POST /v1/batches`, then `GET /v1/batches/{batch_id}?cursor=`                              | `create_batch`, `get_batch`                      | `/features/batches`      |
+| A whole site or section, following links                    | `POST /v1/crawl` (`max_pages` up to 500), then `GET /v1/crawls/{crawl_id}`                 | `create_crawl`, `get_crawl`                      | `/features/crawl`        |
+| Stop a batch or a crawl                                     | `POST /v1/batches/{batch_id}/cancel`, `POST /v1/crawls/{crawl_id}/cancel`                  | `cancel_batch`, `cancel_crawl`                   | `/features/batches`      |
+| Logos, colors, fonts and socials of a company               | `GET /v1/brands/{domain}`                                                                  | `lookup_brand`                                   | `/features/brands`       |
+| A brand from a work email or a page URL                     | `POST /v1/brands/lookup` `{"email"}` or `{"url"}`                                          | `lookup_brand`                                   | `/features/brands`       |
+| A site's design system as `DESIGN.md`                       | `GET /v1/brands/{domain}?format=design_md`, `npx gainflow-design {domain}`                 | `lookup_brand` with `format`                     | `/sdks/design-cli`       |
+| KYB: MCC with risk tier, NAICS 2022, SIC, PKD, legal entity | `GET /v1/brands/{domain}?include=styleguide,kyb`                                           | `lookup_brand`                                   | `/features/brands`       |
+| Brand kits and KYB for up to 25 domains                     | `POST /v1/brands/batch` `{"domains": [...]}`                                               | `lookup_brands_batch`                            | `/features/brands`       |
+| A logo image in HTML, an email or a spreadsheet             | `https://img.gainflow.ai/{domain}?size=128&token=gf_pub_...` (0 credits; token in console) | -                                                | `/features/brands`       |
+| Watch a page and hear when a value changes                  | `POST /v1/monitors` (`parts`, `when`, `prompt`, `interval_sec`)                            | `create_monitor`                                 | `/features/monitors`     |
+| A ready monitor setup (prices, changelog, legal pages ...)  | `GET /v1/monitor-recipes`, `POST /v1/monitor-recipes/{id}/resolve`                         | `list_monitor_recipes`, `resolve_monitor_recipe` | `/features/monitors`     |
+| Choose which parts of a page to watch                       | `POST /v1/monitors/preview`                                                                | `preview_monitor_page`                           | `/features/monitors`     |
+| Check a monitor now or read its history                     | `POST /v1/monitors/{monitor_id}/run`, `GET .../events`                                     | `run_monitor`, `list_monitor_events`             | `/features/monitors`     |
+| Pause, change or delete a monitor                           | `PATCH /v1/monitors/{monitor_id}`, `DELETE ...`                                            | `update_monitor`, `delete_monitor`               | `/features/monitors`     |
+| Changes and finished jobs pushed to your server             | `POST /v1/webhooks` (`monitor.changed`, `batch.completed`, `crawl.completed`)              | -                                                | `/features/webhooks`     |
+| Alerts by email, Slack or Telegram                          | `/v1/destinations`, `POST /v1/telegram-links`, then `destination_ids`                      | `destination_ids`                                | `/features/destinations` |
+| Credits left, plan and ZDR access                           | `GET /v1/account/balance`                                                                  | `get_account_balance`                            | `/account-and-billing`   |
+| What used the credits                                       | `GET /v1/account/usage`                                                                    | `get_account_usage`                              | `/credits`               |
+| Plans and credit packs                                      | `GET /v1/billing/prices` (no key)                                                          | -                                                | `/credits`               |
 
 ### Routing rules
 
