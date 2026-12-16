@@ -136,7 +136,7 @@ import subprocess
 built = subprocess.run([sys.executable, str(ROOT / "scripts/build-claude-plugin.py"), "--check"], capture_output=True, text=True)
 if built.returncode:
     fail((built.stderr or built.stdout).strip())
-for path in (ROOT / "claude-src").glob("*"):
+for path in (p for p in (ROOT / "claude-src").rglob("*") if p.is_file()):
     if BANNED.search(path.read_text()):
         fail(f"{path.relative_to(ROOT)}: wording that claims to get past site protections")
 

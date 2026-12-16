@@ -5,7 +5,7 @@ description: "Get a company's brand kit from its website: logo files, colors by 
 
 # Brand kits with Gainflow
 
-1. Take the company's domain from the request, the conversation or memory. For "my company", propose the domain you believe is theirs and continue unless they correct it.
+1. Take the company's domain from the request or this conversation. For "my company", propose the domain you believe is theirs and continue unless they correct it.
 2. Call `lookup_brand` with the domain. It returns the logo links, the colors with their roles (background, primary, accent, text), the fonts, the slogan and the theme.
 3. Show a short card: logo link, the palette as hex values with roles, the fonts, the slogan. Offer the logo as the hosted link the result gives.
 4. When the user wants to build in that style (a page, a component, a deck, a document), make the first and only call `lookup_brand` with `format: "design_md"`: the file already holds the logo, colors and fonts. Give the DESIGN.md in full and unchanged, then use it for the work they asked for.
