@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.3 (unreleased)
+## 1.2.3 (2026-12-16)
 
 - Claude plugin: its own `get-started` skill (`claude-src/skills/`) opens with four prompts the user can send, works only from the current conversation and saves no preference.
 - The Claude copies of `brand-kit` and `price-comparison` take company names from the request or the conversation only.
