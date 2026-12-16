@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.3 (2026-12-16)
+
+- Claude plugin: its own `get-started` skill (`claude-src/skills/`) opens with four prompts the user can send, works only from the current conversation and saves no preference.
+- The Claude copies of `brand-kit` and `price-comparison` take company names from the request or the conversation only.
+- The developer skill `gainflow` (REST API, SDKs, API keys) is no longer in the Claude plugin, which works through the MCP server's tools. `build-claude-plugin.py` fails when such content comes back.
+
 ## 1.2.2 (2026-12-12)
 
 - The Claude copy of the `gainflow` skill leaves out browser actions (clicks, scrolling, typing): the Claude directory's policy refused 1.2.1 as "a page service that signs in, clicks or types", and the Claude profile of the MCP server has no `actions` argument either. `build-claude-plugin.py` fails if a skill names them again.
