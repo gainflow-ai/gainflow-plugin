@@ -9,7 +9,7 @@ When a task needs facts that live on the web right now (prices, stock, listings,
 - Finding pages first: `search_web`, then `scrape_url` on the results that matter. Search snippets can be old; never answer price, stock or "right now" questions from snippets alone.
 - Every URL on a site: `map_site`. Many URLs: `create_batch`. A whole site: `create_crawl`.
 - Logos, colors, fonts, DESIGN.md, KYB and MCC codes: `lookup_brand`.
-- Alerts when a page changes: `preview_monitor_page`, then `create_monitor`.
+- Alerts when a page changes: `create_monitor` with `url`, a clear `prompt` naming what to watch and when to alert, `interval_sec`, and `dry_run: true` to preview live `observed` values before saving (e.g. `{"url": "https://gainflow.ai/pricing", "prompt": "Alert when the Starter plan price changes", "interval_sec": 86400, "dry_run": true}`), then call `create_monitor` without `dry_run` after the user confirms.
 
 Cite the URL you read. Before a crawl, batch or monitor, check `get_account_balance` and tell the user the scope. If a tool answers `INSUFFICIENT_CREDITS`, stop and tell the user.
 

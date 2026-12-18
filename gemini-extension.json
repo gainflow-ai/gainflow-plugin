@@ -1,6 +1,6 @@
 {
   "name": "gainflow",
-  "version": "1.2.2",
+  "version": "1.2.4",
   "description": "Live web data for Gemini CLI: read any page as clean Markdown or JSON, search, map and crawl sites, get brand kits with KYB audits, and watch pages for changes.",
   "mcpServers": {
     "gainflow": {

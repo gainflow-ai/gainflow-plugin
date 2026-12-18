@@ -4,8 +4,8 @@ description: "Use Gainflow when the user needs live web data: a page or PDF as M
 license: MIT
 metadata:
   author: gainflow
-  version: "2.0"
-  last_verified: "2026-12-11"
+  version: "2.1"
+  last_verified: "2026-12-18"
 ---
 
 # Gainflow
@@ -31,7 +31,7 @@ Pick the first row that matches:
 
 To get a key:
 
-1. Ask the user to sign in at `https://app.gainflow.ai/api-keys` and click **Create API key**. A new account gets 1,000 free credits once, no card.
+1. Ask the user to sign in at `https://app.gainflow.ai/api-keys` and click **Create API key**. A new account gets 1,000 free credits a month, no card.
 2. Ask them to save it as `GAINFLOW_API_KEY` in their shell, a `.env` file that Git ignores, or a secret manager. Do not ask them to paste it into the chat.
 3. If they paste it anyway, write it straight to that file without echoing it, and make sure the file is in `.gitignore`.
 
@@ -80,9 +80,9 @@ Choose the narrowest call that returns what the task needs. REST paths are on `h
 | KYB: MCC with risk tier, NAICS 2022, SIC, PKD, legal entity | `GET /v1/brands/{domain}?include=styleguide,kyb`                                                                                                         | `lookup_brand`                                   | `/features/brands`       |
 | Brand kits and KYB for up to 25 domains                     | `POST /v1/brands/batch` `{"domains": [...]}`                                                                                                             | `lookup_brands_batch`                            | `/features/brands`       |
 | A logo image in HTML, an email or a spreadsheet             | `https://img.gainflow.ai/{domain}?size=128&token=gf_pub_...` (0 credits; token in console)                                                               | -                                                | `/features/brands`       |
-| Watch a page and hear when a value changes                  | `POST /v1/monitors` (`parts`, `when`, `prompt`, `interval_sec`)                                                                                          | `create_monitor`                                 | `/features/monitors`     |
+| Watch a page and hear when a value changes                  | `POST /v1/monitors` (`url`, optional `prompt`, or explicit `parts`, `extract_schema`, `when`, `interval_sec`; returns `observed`)                        | `create_monitor`                                 | `/features/monitors`     |
+| Preview what a monitor will watch before saving             | `POST /v1/monitors` with `dry_run: true` (10-min cache reused on create for 0 extra credits)                                                             | `create_monitor` (`dry_run: true`)               | `/features/monitors`     |
 | A ready monitor setup (prices, changelog, legal pages ...)  | `GET /v1/monitor-recipes`, `POST /v1/monitor-recipes/{id}/resolve`                                                                                       | `list_monitor_recipes`, `resolve_monitor_recipe` | `/features/monitors`     |
-| Choose which parts of a page to watch                       | `POST /v1/monitors/preview`                                                                                                                              | `preview_monitor_page`                           | `/features/monitors`     |
 | Check a monitor now or read its history                     | `POST /v1/monitors/{monitor_id}/run`, `GET .../events`                                                                                                   | `run_monitor`, `list_monitor_events`             | `/features/monitors`     |
 | Pause, change or delete a monitor                           | `PATCH /v1/monitors/{monitor_id}`, `DELETE ...`                                                                                                          | `update_monitor`, `delete_monitor`               | `/features/monitors`     |
 | Changes and finished jobs pushed to your server             | `POST /v1/webhooks` (`monitor.changed`, `batch.completed`, `crawl.completed`)                                                                            | -                                                | `/features/webhooks`     |
@@ -109,7 +109,52 @@ claude mcp add --scope user --transport http gainflow https://mcp.gainflow.ai/mc
 
 Then run `/mcp` to sign in. Where there is no browser (CI, servers), send the key instead: `--header "Authorization: Bearer $GAINFLOW_API_KEY"`. Claude and ChatGPT install Gainflow from their own directories; any other client that supports remote MCP over HTTP needs only the URL. Setup for each app: [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
 
-The server has 23 tools: `scrape_url`, `search_web`, `map_site`, `lookup_brand`, `lookup_brands_batch`, `create_batch`, `get_batch`, `cancel_batch`, `create_crawl`, `get_crawl`, `cancel_crawl`, `list_monitor_recipes`, `resolve_monitor_recipe`, `preview_monitor_page`, `create_monitor`, `list_monitors`, `get_monitor`, `update_monitor`, `run_monitor`, `list_monitor_events`, `delete_monitor`, `get_account_balance` and `get_account_usage`. Details: [MCP tools](https://docs.gainflow.ai/mcp-tools). A tool error comes back as text that starts with a stable code, such as `INSUFFICIENT_CREDITS`.
+The server has 22 tools: `scrape_url`, `search_web`, `map_site`, `lookup_brand`, `lookup_brands_batch`, `create_batch`, `get_batch`, `cancel_batch`, `create_crawl`, `get_crawl`, `cancel_crawl`, `list_monitor_recipes`, `resolve_monitor_recipe`, `create_monitor`, `list_monitors`, `get_monitor`, `update_monitor`, `run_monitor`, `list_monitor_events`, `delete_monitor`, `get_account_balance` and `get_account_usage`. Details: [MCP tools](https://docs.gainflow.ai/mcp-tools). A tool error comes back as text that starts with a stable code, such as `INSUFFICIENT_CREDITS`.
+
+## Create a monitor (worked alert example)
+
+A good monitor `prompt` names both **what to watch** on the page and **when to alert** (for example: `"Alert when the Starter plan price changes"` or `"Alert when any plan price drops; ignore copy tweaks"`). In default auto-configure mode, Gainflow reads the live page once, picks the best watching strategy, saves the baseline, and returns live `observed` values immediately.
+
+Working example you can run as-is (daily check, 30 credits/month; pass `dry_run: true` first to preview live `observed` values without saving, then call again within 10 minutes at 0 extra credits):
+
+**Over MCP (ChatGPT, Claude, Cursor, Gemini CLI):**
+
+```json
+{
+  "url": "https://gainflow.ai/pricing",
+  "prompt": "Alert when the Starter plan price changes",
+  "interval_sec": 86400,
+  "dry_run": true
+}
+```
+
+Show the returned `observed.values`, `example_alert`, and `estimated_credits_per_month` to the user. Once they confirm (and optionally give `destination_ids` from `https://app.gainflow.ai/destinations` for email, Slack, Telegram or webhooks), call `create_monitor` again without `dry_run` to save it at 0 extra credits.
+
+**Over REST (`curl`):**
+
+```bash
+# Preview first (nothing saved; cached 10 minutes for 0 extra credits on create)
+curl -sS -X POST https://api.gainflow.ai/v1/monitors \
+  -H "Authorization: Bearer $GAINFLOW_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://gainflow.ai/pricing",
+    "prompt": "Alert when the Starter plan price changes",
+    "interval_sec": 86400,
+    "dry_run": true
+  }'
+
+# Create in 1 call (returns the saved monitor with live observed values)
+curl -sS -X POST https://api.gainflow.ai/v1/monitors \
+  -H "Authorization: Bearer $GAINFLOW_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://gainflow.ai/pricing",
+    "prompt": "Alert when the Starter plan price changes",
+    "interval_sec": 86400,
+    "destination_ids": ["DESTINATION_ID"]
+  }'
+```
 
 ## Use the SDKs
 
@@ -141,6 +186,11 @@ const brand = await gf.brands.get("gainflow.ai", {
   include: ["styleguide", "kyb"],
 })
 const designMd = await gf.brands.designMd("gainflow.ai")
+const monitor = await gf.monitors.create({
+  url: "https://gainflow.ai/pricing",
+  prompt: "Alert when the Starter plan price changes",
+  interval_sec: 86400,
+})
 ```
 
 ```python
@@ -156,6 +206,11 @@ with GainflowClient() as gf:
     results = gf.search("web data API for AI agents", category="developer", limit=5)
     brand = gf.brands.get("gainflow.ai", include=["styleguide", "kyb"])
     batch = gf.batches.create(urls=["https://gainflow.ai", "https://gainflow.ai/pricing"])
+    monitor = gf.monitors.create(
+        url="https://gainflow.ai/pricing",
+        prompt="Alert when the Starter plan price changes",
+        interval_sec=86400,
+    )
 ```
 
 ## Budget credits
@@ -175,10 +230,10 @@ Every paid answer reports `meta.credits_used` and `meta.credits_remaining` (also
 | Brand lookup or `DESIGN.md`                                   | 5 credits, KYB audit included (0 when the page cannot be read)              |
 | Brand batch                                                   | 5 credits, KYB audit included, per domain                                   |
 | Monitor check, the first one too                              | 1, 2 for more complex pages; +1 on a change when the monitor has a `prompt` |
-| Monitor page preview                                          | 1, 2 for more complex pages; free again within 10 minutes                   |
+| Monitor setup (`dry_run: true`) or initial check              | 1, 2 for more complex pages; 0 extra on 10-minute cache reuse               |
 | Logo URL, estimates, balance, usage, stored results, webhooks | 0                                                                           |
 
-A site that answers with an error or block page (403, 404) still costs 1 credit; a site that never answers, or answers with a 5xx, costs 0. Plans: Free 1,000 credits once (20 requests a minute); Starter $19 a month for 10,000 credits; Growth $89 for 100,000; Scale $299 for 400,000 with Zero Data Retention. One-time packs: 10,000 credits for $25, 50,000 for $99.
+A site that answers with an error or block page (403, 404) still costs 1 credit; a site that never answers, or answers with a 5xx, costs 0. Plans: Free 1,000 credits a month (20 requests a minute); Starter $19 a month for 10,000 credits; Growth $89 for 100,000; Scale $299 for 400,000 with Zero Data Retention. One-time packs: 10,000 credits for $25, 50,000 for $99.
 
 Worked examples:
 

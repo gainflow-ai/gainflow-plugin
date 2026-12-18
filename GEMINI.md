@@ -13,7 +13,7 @@ The first Gainflow tool call opens a browser to sign in. If it does not, run `/m
 - Finding which pages exist (articles, docs, company sites, news): `search_web`, then `scrape_url` on the results that matter. Search snippets can be days or months old, so never answer price, stock, availability or "right now" questions from snippets alone.
 - Every URL on one site: `map_site`. Many known URLs: `create_batch`, then `get_batch`. A whole site or section: `create_crawl`, then `get_crawl`.
 - Logos, brand colors, fonts, DESIGN.md, KYB and MCC codes: `lookup_brand`, or `lookup_brands_batch` for up to 25 domains.
-- Watching a page and reporting what changes: `list_monitor_recipes` and `resolve_monitor_recipe` for ready setups, `preview_monitor_page` to choose what to watch, then `create_monitor`.
+- Watching a page and reporting what changes: `create_monitor` with `url`, a clear `prompt` naming what to watch and when to alert, `interval_sec`, and `dry_run: true` to preview live `observed` values before saving (e.g. `{"url": "https://gainflow.ai/pricing", "prompt": "Alert when the Starter plan price changes", "interval_sec": 86400, "dry_run": true}`), then `create_monitor` without `dry_run` after the user confirms. Use `list_monitor_recipes` and `resolve_monitor_recipe` for ready setups.
 - Credits and plan: `get_account_balance`. Past charges: `get_account_usage`.
 
 ## Good habits
