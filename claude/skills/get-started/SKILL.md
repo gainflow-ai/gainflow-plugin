@@ -37,7 +37,7 @@ Write tables in standard Markdown with a separator row of plain hyphens and pipe
 
 ## 3. Nothing that keeps spending
 
-Do not create a monitor, a crawl or a batch during setup. If the user asks to be told when a page changes, explain that a monitor checks on a schedule and spends credits on every check until they delete it, show what will be watched and how often, and create it only after a clear yes.
+Do not save a recurring monitor, a crawl or a batch during setup without confirmation. If the user asks to be told when a page changes, preview it first with `create_monitor` and `dry_run: true` (passing `url`, a clear `prompt` naming what to watch and when to alert, and `interval_sec`, for example `{"url": "https://gainflow.ai/pricing", "prompt": "Alert when the Starter plan price changes", "interval_sec": 86400, "dry_run": true}`). Explain that saving a monitor checks on a schedule and spends credits on every check until they delete it, show the live `observed` values, `example_alert`, check interval and `estimated_credits_per_month`, and call `create_monitor` without `dry_run` only after a clear yes (within 10 minutes this reuses the preview snapshot at 0 extra credits).
 
 ## 4. Leave them with a next step
 

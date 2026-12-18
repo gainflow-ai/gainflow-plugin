@@ -15,7 +15,7 @@ Then run `/mcp` and sign in with your Gainflow account in the browser (Google, G
 ## What's inside
 
 - The hosted Gainflow MCP server, `https://mcp.gainflow.ai/mcp`.
-- Skills: `get-started` (ready prompts and a first useful result), `price-comparison`, `brand-kit` and `company-brief`.
+- Skills: `get-started` (ready prompts and a first useful result), `price-comparison`, `brand-kit`, `company-brief` and `watch-page` (page-change alerts with live preview).
 - Commands: `/gainflow:read-page`, `/gainflow:search-web`, `/gainflow:brand-kit`, `/gainflow:watch-page`.
 
 Docs: [docs.gainflow.ai](https://docs.gainflow.ai). Privacy: [gainflow.ai/privacy](https://gainflow.ai/privacy). Support: [docs.gainflow.ai/support](https://docs.gainflow.ai/support).

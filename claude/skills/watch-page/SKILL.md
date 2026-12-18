@@ -1,0 +1,48 @@
+---
+name: watch-page
+description: "Set up a Gainflow monitor that watches a public web page for changes and sends an alert when a specific condition happens. Use when the user asks to watch a page, track price or status changes, or create a web alert."
+---
+
+# Watch a page for changes with Gainflow
+
+Set up a reliable page monitor that tracks the exact values the user cares about and only alerts when their rule matches.
+
+## 1. Write a clear alert rule (`prompt`)
+
+A good `prompt` names both **what to watch** and **when to alert**:
+
+- Good: `"Alert when the Starter plan price changes"`
+- Good: `"Alert when any plan price drops; ignore copy tweaks"`
+- Good: `"Alert when a new release version is published"`
+- Weak: `"Watch this page"` (too vague; fires on small layout or copy edits)
+
+## 2. Working example (try it as-is)
+
+When the user wants to see how alerts work before pointing at their own page, run this live preview on Gainflow's own pricing page (always reachable, daily check = 30 credits/month, saves nothing during preview):
+
+```json
+{
+  "url": "https://gainflow.ai/pricing",
+  "prompt": "Alert when the Starter plan price changes",
+  "interval_sec": 86400,
+  "dry_run": true
+}
+```
+
+## 3. Preview first, then save after confirmation
+
+1. If the user gave a site or page type instead of an exact URL (a pricing page, changelog, GitHub repo, or status page), call `list_monitor_recipes` and `resolve_monitor_recipe` first to find the right URL.
+2. Call `create_monitor` with `url`, a clear `prompt`, `interval_sec` (default `86400` for daily checks unless the user asks for faster; minimum `300` seconds), and `dry_run: true`.
+3. Show the user what Gainflow found on the live page:
+   - the live `observed` values currently on the page,
+   - the `example_alert` preview,
+   - the check interval and `estimated_credits_per_month`.
+   Ask whether they want to save this monitor and whether they want alerts sent to email, Slack, Telegram or a webhook (they can copy `destination_ids` from `https://app.gainflow.ai/destinations`).
+4. Only after a clear yes, call `create_monitor` again with the same `url`, `prompt`, `interval_sec` (and optional `destination_ids`) without `dry_run`. Within 10 minutes Gainflow reuses the preview snapshot at 0 extra credits.
+5. Report the saved monitor's live `observed` values and tell the user how to check changes later (`list_monitor_events`), check now (`run_monitor`), pause (`update_monitor`) or stop watching (`delete_monitor`).
+
+## Rules
+
+- Gainflow monitors public pages of companies, products, docs, changelogs and status pages. Never set up monitors for watching individual people.
+- A saved monitor checks on a schedule and spends credits on every check until paused or deleted. Always show the interval and monthly credit estimate and wait for a clear yes before saving.
+- Describe what the user gets (live watched values, diff alerts, delivery channels), not how pages are fetched.

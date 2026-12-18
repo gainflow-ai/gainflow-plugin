@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.4 (2026-12-18)
+
+- Added the `watch-page` skill with a worked, always-reachable alert example (`https://gainflow.ai/pricing`, `"Alert when the Starter plan price changes"`, daily check, preview-first with `create_monitor` and `dry_run: true`).
+- Updated ChatGPT's third starter prompt (`chatgpt/plugin.json`), `get-started`, `watch-page` commands, `rules/gainflow.mdc`, `GEMINI.md` and `skills/gainflow/SKILL.md` to use Monitor API v3 (`create_monitor` with `dry_run: true` preview and live `observed` values) instead of the removed `preview_monitor_page` tool.
+- Updated tool count in `README.md` to 22 tools.
+
 ## 1.2.3 (2026-12-16)
 
 - Claude plugin: its own `get-started` skill (`claude-src/skills/`) opens with four prompts the user can send, works only from the current conversation and saves no preference.
