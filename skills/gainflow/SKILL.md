@@ -233,7 +233,7 @@ Every paid answer reports `meta.credits_used` and `meta.credits_remaining` (also
 | Monitor setup (`dry_run: true`) or initial check              | 1, 2 for more complex pages; 0 extra on 10-minute cache reuse               |
 | Logo URL, estimates, balance, usage, stored results, webhooks | 0                                                                           |
 
-A site that answers with an error or block page (403, 404) still costs 1 credit; a site that never answers, or answers with a 5xx, costs 0. Plans: Free 1,000 credits a month (20 requests a minute); Starter $19 a month for 10,000 credits; Growth $89 for 100,000; Scale $299 for 400,000 with Zero Data Retention. One-time packs: 10,000 credits for $25, 50,000 for $99.
+A site that answers with an error or block page (403, 404) still costs 1 credit; a site that never answers, or answers with a 5xx, costs 0. Plans: Free 1,000 credits a month (20 requests a minute); Starter $19 a month for 15,000 credits; Growth $89 for 120,000; Scale $299 for 500,000 with Zero Data Retention. One-time packs: 10,000 credits for $20, 50,000 for $99.
 
 Worked examples:
 
