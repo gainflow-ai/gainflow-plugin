@@ -1,8 +1,8 @@
 {
   "name": "gainflow",
   "displayName": "Gainflow",
-  "version": "1.2.6",
-  "description": "Live web pages, competitor prices, company briefs and brand kits in Claude.",
+  "version": "1.2.7",
+  "description": "Turn web pages into tables, track price changes, get brand kits and DESIGN.md, and review merchant websites for KYB.",
   "author": {
     "name": "Gainflow",
     "url": "https://gainflow.ai"
