@@ -1,11 +1,17 @@
 ---
 name: watch-page
-description: "Set up a Gainflow monitor that watches a public web page for changes and sends an alert when a specific condition happens. Use when the user asks to watch a page, track price or status changes, or create a web alert."
+description: "Set up a Gainflow monitor that watches a public web page for changes and sends an alert when a specific condition happens. Use when the user asks to watch a page, track price or status changes, create a web alert, list connected alert destinations or change where alerts go."
 ---
 
 # Watch a page for changes with Gainflow
 
 Set up a reliable page monitor that tracks the exact values the user cares about and only alerts when their rule matches.
+
+## Connected destinations
+
+Call `list_destinations` for a lookup or before setting `destination_ids`. Filter by `type` if known (`slack`, `email`, `telegram` or `webhook`). The lookup is free and read-only. It returns 20 results by default, up to 25. A full page may be incomplete. For a lookup alone, report matching names, types and statuses, then stop.
+
+Match an active destination by name, including workspace and channel for Slack. Ask the user to choose if ambiguous. If none matches, point them to https://app.gainflow.ai/destinations and retry after setup. Never guess IDs or silently omit requested alerts. For a routing change, use `get_monitor` first. The list in `update_monitor` replaces all destinations, so preserve existing ones unless the user asks to remove them.
 
 ## 1. Write a clear alert rule (`prompt`)
 
@@ -37,7 +43,7 @@ When the user wants to see how alerts work before pointing at their own page, ru
    - the live `observed` values currently on the page,
    - the `example_alert` preview,
    - the check interval and `estimated_credits_per_month`.
-   Ask whether they want to save this monitor and whether they want alerts sent to email, Slack, Telegram or a webhook (they can copy `destination_ids` from `https://app.gainflow.ai/destinations`).
+   Confirm the schedule and the chosen delivery by name. Without destinations, changes are recorded only in Gainflow.
 4. Only after a clear yes, call `create_monitor` again with the same `url`, `prompt`, `interval_sec` (and optional `destination_ids`) without `dry_run`. Within 10 minutes Gainflow reuses the preview snapshot at 0 extra credits.
 5. Report the saved monitor's live `observed` values and tell the user how to check changes later (`list_monitor_events`), check now (`run_monitor`), pause (`update_monitor`) or stop watching (`delete_monitor`).
 
