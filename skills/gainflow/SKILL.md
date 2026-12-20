@@ -4,7 +4,7 @@ description: "Use Gainflow when the user needs live web data: a page or PDF as M
 license: MIT
 metadata:
   author: gainflow
-  version: "2.2"
+  version: "2.3"
   last_verified: "2026-12-20"
 ---
 
@@ -22,6 +22,10 @@ Gainflow reads public web pages as they are right now and returns clean Markdown
 
 When asked how to start, offer one task on a public URL the user chooses. Clients with MCP prompts can open these by name. Other clients can use the tools directly. Do not run a demo on connection.
 
+- `get_logo` uses `lookup_brand` to find available logo files and their source. Label fallbacks.
+- `brand_kit` uses `lookup_brand` with `include: ["styleguide"]` for logo links, hex colors by role and fonts.
+- `design_system` uses `lookup_brand` with `format: "design_md"` to show the design system as a fenced DESIGN.md reference without changing files.
+- `kyb_review` uses `lookup_brand` with `include: ["kyb"]` for a preliminary business review. Show identity, domain age, policies, risk flags and missing evidence. Leave decisions to a human.
 - `compare_plans` uses `scrape_url` to show a pricing table with a source link and unknowns marked.
 - `preview_price_alert` uses `create_monitor` with `dry_run: true` to show current values and estimated credits. Wait for approval before saving.
 - `classify_merchant` uses `lookup_brand` with `include: ["kyb"]` for suggested MCC and NAICS 2022 codes and a supporting quote. These estimates come from the website.

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gainflow",
-  "version": "1.2.5",
-  "description": "Live web pages, prices, company briefs and brand kits for ChatGPT.",
+  "version": "1.2.6",
+  "description": "Get company logos, brand kits, design systems and KYB evidence from the web.",
   "author": {
     "name": "Gainflow"
   },
@@ -18,23 +18,28 @@
     "mcc-classification",
     "naics",
     "mcc",
-    "page monitoring"
+    "page monitoring",
+    "design system",
+    "DESIGN.md",
+    "brand colors",
+    "website fonts",
+    "company verification"
   ],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/get-started/SKILL.md",
       "interface": {
         "displayName": "Gainflow",
-        "shortDescription": "Live web pages and brand data",
-        "longDescription": "Gainflow reads web pages and PDFs as they are right now and turns them into clean text or tables. Ask what competitors charge today, get a brief on a company before a call, or pull a brand's logo, colors and fonts. It also searches the web, crawls whole sites and can watch a page for changes.",
+        "shortDescription": "Brand kits, design and KYB",
+        "longDescription": "Give Gainflow a company website to get its logo, colors and fonts, create a DESIGN.md for a coding agent, or review the business model and policies for KYB. Check the evidence and see what is missing. You can also search the web, read PDFs, compare prices and preview page change alerts.",
         "developerName": "Gainflow",
         "category": "Productivity",
         "capabilities": [
-          "Live prices",
-          "Company briefs",
-          "Brand kits",
+          "Logo and brand kits",
+          "Design systems",
+          "KYB website reviews",
+          "Live web search",
           "Page and PDF reading",
-          "Web search",
           "Change monitoring"
         ],
         "websiteURL": "https://gainflow.ai",
@@ -42,9 +47,9 @@
         "termsOfServiceURL": "https://gainflow.ai/terms",
         "supportURL": "https://docs.gainflow.ai/support",
         "defaultPrompt": [
-          "Use Gainflow to show plans, prices and billing periods from https://gainflow.ai/pricing in a table.",
-          "Use Gainflow to suggest MCC and NAICS codes for gainflow.ai with a quote from its website.",
-          "Use Gainflow to preview a daily price alert on https://gainflow.ai/pricing. Show prices and estimated credits without saving."
+          "Use Gainflow to get the logo files, brand colors and fonts from gainflow.ai.",
+          "Use Gainflow to turn the design system of gainflow.ai into a DESIGN.md for my coding agent.",
+          "Use Gainflow for a KYB review of gainflow.ai. Show company details, policies, risks and missing evidence."
         ],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png"

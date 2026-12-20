@@ -84,6 +84,12 @@ The skill is a copy of [gainflow.ai/skill.md](https://gainflow.ai/skill.md); a d
 
 ## Try it
 
+> Use Gainflow to get the logo files, brand colors and fonts from gainflow.ai.
+
+> Use Gainflow to turn the design system of gainflow.ai into a DESIGN.md for my coding agent.
+
+> Use Gainflow for a KYB review of gainflow.ai. Show company details, policies, risks and missing evidence.
+
 Run `/gainflow:classify-merchant gainflow.ai` in Claude Code or Gemini CLI, or `/classify-merchant gainflow.ai` in Grok Build. Replace the sample with a public company domain. You get suggested MCC and NAICS 2022 codes and a quote to review.
 
 > Use Gainflow to preview a daily price alert for https://gainflow.ai/pricing. Show prices and estimated credits without saving.
