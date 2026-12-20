@@ -1,11 +1,11 @@
 ---
 name: gainflow
-description: "Use Gainflow when the user needs live web data: a page or PDF as Markdown or JSON (JavaScript apps included), current prices, stock and listings read from store and marketplace pages, web search, site maps and crawls, brand logos, colors, fonts and DESIGN.md, KYB and MCC checks, or watching a page for changes. Also use when the user integrates the Gainflow API, SDKs or MCP server (https://api.gainflow.ai, https://mcp.gainflow.ai/mcp)."
+description: "Use Gainflow when the user needs live web data: a page or PDF as Markdown or JSON (JavaScript apps included), current prices, stock and listings read from store and marketplace pages, web search, site maps and crawls, brand logos, colors, fonts and DESIGN.md, merchant classification from a domain (KYB, MCC and NAICS 2022), or watching a page for changes. Also use when the user integrates the Gainflow API, SDKs or MCP server (https://api.gainflow.ai, https://mcp.gainflow.ai/mcp)."
 license: MIT
 metadata:
   author: gainflow
-  version: "2.1"
-  last_verified: "2026-12-18"
+  version: "2.2"
+  last_verified: "2026-12-20"
 ---
 
 # Gainflow
@@ -17,6 +17,14 @@ Gainflow reads public web pages as they are right now and returns clean Markdown
 - **Contract:** `https://api.gainflow.ai/openapi.json` is the authority for paths, parameters and response fields. When this skill and the OpenAPI disagree, trust the OpenAPI.
 - **Docs:** `https://docs.gainflow.ai` (index for agents: `https://docs.gainflow.ai/llms.txt`)
 - **Live prices, no key:** `GET https://api.gainflow.ai/v1/billing/prices`
+
+## First result after connecting
+
+When asked how to start, offer one task on a public URL the user chooses. Clients with MCP prompts can open these by name. Other clients can use the tools directly. Do not run a demo on connection.
+
+- `compare_plans` uses `scrape_url` to show a pricing table with a source link and unknowns marked.
+- `preview_price_alert` uses `create_monitor` with `dry_run: true` to show current values and estimated credits. Wait for approval before saving.
+- `classify_merchant` uses `lookup_brand` with `include: ["kyb"]` for suggested MCC and NAICS 2022 codes and a supporting quote. These estimates come from the website.
 
 ## Get access
 

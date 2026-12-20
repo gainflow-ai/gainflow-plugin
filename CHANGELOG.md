@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.5 (2026-12-20)
+
+- Added a merchant classification skill and command with website evidence and missing-data guidance.
+- Added first tasks that work with a sample URL or the user's own public page. Price alerts start as previews.
+
 ## 1.2.4 (2026-12-18)
 
 - Added the `watch-page` skill with a worked, always-reachable alert example (`https://gainflow.ai/pricing`, `"Alert when the Starter plan price changes"`, daily check, preview-first with `create_monitor` and `dry_run: true`).

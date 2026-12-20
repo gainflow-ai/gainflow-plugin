@@ -1,7 +1,7 @@
 {
   "name": "gainflow",
   "displayName": "Gainflow",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Live web pages, competitor prices, company briefs and brand kits in Claude.",
   "author": {
     "name": "Gainflow",
@@ -19,6 +19,8 @@
     "design.md",
     "pricing",
     "company research",
+    "mcc",
+    "naics",
     "monitoring"
   ],
   "privacyPolicyUrl": "https://gainflow.ai/privacy",
