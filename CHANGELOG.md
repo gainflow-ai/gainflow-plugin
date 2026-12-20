@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.6 (2026-12-20)
+
+- Lead with a logo and brand kit, a DESIGN.md design system and a KYB website review. Keep merchant codes as a separate task.
+
 ## 1.2.5 (2026-12-20)
 
 - Added a merchant classification skill and command with website evidence and missing-data guidance.

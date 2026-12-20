@@ -1,0 +1,7 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Gainflow",
+  "description": "Use the Gainflow remote MCP server and agent skills to get logo files, brand colors, fonts, a DESIGN.md design system and KYB evidence from a company website. Search, scrape and monitor public pages.",
+  "excludeFolders": ["claude", "claude-src", "scripts"],
+  "excludeFiles": ["CHANGELOG.md"]
+}
