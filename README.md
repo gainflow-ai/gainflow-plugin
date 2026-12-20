@@ -102,6 +102,10 @@ Run `/gainflow:classify-merchant gainflow.ai` in Claude Code or Gemini CLI, or `
 
 > Watch https://gainflow.ai/pricing daily and alert me when the Starter plan price changes (preview first).
 
+Before you put the output in a project, [inspect the brand kit](https://gainflow.ai/tools/brand-lookup) or [preview a DESIGN.md file](https://gainflow.ai/tools/design-md-generator). The [DESIGN.md guide](https://docs.gainflow.ai/guides/website-to-design-md) shows which tokens to review before passing them to a coding agent.
+
+For merchant checks, [try the MCC and NAICS lookup](https://gainflow.ai/tools/mcc-naics-lookup) and [review the evidence behind the suggested codes](https://docs.gainflow.ai/guides/website-kyb-api).
+
 ## Costs
 
 Tool calls that read the web, look up a brand or run a monitor check cost credits; balance, usage and the plan cost nothing. Ask your agent for your balance or open [app.gainflow.ai](https://app.gainflow.ai). Every price is on [Credits](https://docs.gainflow.ai/credits).
