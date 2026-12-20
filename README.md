@@ -73,7 +73,7 @@ A server in your own settings takes precedence over the one from the extension. 
 
 | Part | Gemini CLI | Grok Build | What it does |
 | --- | --- | --- | --- |
-| MCP server `gainflow` | `gemini-extension.json` | `mcp.json` | 22 tools: `scrape_url`, `search_web`, `map_site`, crawls, batches, `lookup_brand`, monitors, credits |
+| MCP server `gainflow` | `gemini-extension.json` | `mcp.json` | 23 tools including `scrape_url`, `search_web`, `map_site`, `lookup_brand`, `list_destinations`, monitors, crawls, batches and credits |
 | Context | `GEMINI.md` | `rules/gainflow.mdc` | Which tool to pick for which job |
 | Skill `gainflow` | `skills/gainflow` | `skills/gainflow` | The REST API and SDKs, for when you write code against Gainflow |
 | Skill `get-started` | `skills/get-started` | `skills/get-started` | Setup: checks the connection, asks what you need once, delivers a first result |
@@ -99,6 +99,8 @@ Run `/gainflow:classify-merchant gainflow.ai` in Claude Code or Gemini CLI, or `
 > /gainflow:brand-kit gainflow.ai
 
 > Map docs.gainflow.ai and list the pages about monitors.
+
+> Which Slack channels can receive my Gainflow alerts? List the connected channels without creating a monitor.
 
 > Watch https://gainflow.ai/pricing daily and alert me when the Starter plan price changes (preview first).
 
