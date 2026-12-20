@@ -84,6 +84,10 @@ The skill is a copy of [gainflow.ai/skill.md](https://gainflow.ai/skill.md); a d
 
 ## Try it
 
+Run `/gainflow:classify-merchant gainflow.ai` in Claude Code or Gemini CLI, or `/classify-merchant gainflow.ai` in Grok Build. Replace the sample with a public company domain. You get suggested MCC and NAICS 2022 codes and a quote to review.
+
+> Use Gainflow to preview a daily price alert for https://gainflow.ai/pricing. Show prices and estimated credits without saving.
+
 > Read https://gainflow.ai/pricing and list every plan with its monthly price and credits.
 
 > /gainflow:brand-kit gainflow.ai

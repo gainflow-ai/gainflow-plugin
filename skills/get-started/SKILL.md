@@ -37,24 +37,30 @@ Otherwise offer three or four of the starts below, as clickable choices when the
 | **The current docs, not memory** | An answer from a library's or an API's live documentation, with links | Developers |
 | **Who is this business?** | Industry codes (MCC, NAICS), what it sells and a risk note from its site | Teams that onboard merchants or customers |
 
-If nothing is known about the user, do not ask a bare question. Show the first four starts as a short list, one line each with what they get, and end with: "Which one fits, or what are you working on?" Go from the answer. Ask a second question only when a missing input blocks the call (which competitor, which link).
+When you have no public URL or company to work with, offer these three ready-to-send examples. The user can replace the sample with a public URL. Wait for a choice before spending credits. Never ask for a token or a private link.
+
+- Use Gainflow to compare plans and prices at https://gainflow.ai/pricing in one table.
+- Use Gainflow to preview a daily price alert for https://gainflow.ai/pricing. Show observed prices and estimated credits without saving.
+- Use Gainflow to suggest MCC and NAICS 2022 codes for gainflow.ai with a quote from its site.
+
+If the user selects a sample, use the sample directly. If they give you a URL and a task, use that URL immediately. Ask for clarification only when an input is missing.
 
 ## 3. Deliver the first result
 
 Run the smallest set of calls that produces the result, usually one or two, then show it properly: a table or a short card, the source links, and what it cost in credits. Add up `credits_used` from the results you got; do not call the balance or usage tools to work out the cost. Keep a first result to five calls at most; say so when a fuller answer would need more and offer it as a next step.
 
-- **Competitor pricing:** `scrape_url` on the pricing page with `extract` and a prompt that names the columns. If you only have a company name, find its pricing page with `map_site` (search "pricing") or `search_web` first. For two or three competitors, one call each, then one table.
+- **Competitor pricing:** Start with one `scrape_url` read of the pricing page. Build the table from its Markdown. Use `extract` only if needed. If you only have a company name, find its pricing page with `map_site` (search "pricing") or `search_web` first. For two or three competitors, one call each, then one table.
 - **Brand for AI tools:** one `lookup_brand` call with the domain and `format: "design_md"`. Build a short card from it (logo link, colors by role, fonts), then give the DESIGN.md in full and unchanged. One call is enough: do not look the same company up twice.
 - **Company brief:** `lookup_brand` with `"kyb"` in `include` for what they sell and their industry, `scrape_url` on the pricing page for plans, `search_web` with `freshness: "month"` for what is new. Keep it to one screen.
 - **Page or PDF as a table:** `scrape_url` with `extract` and the fields the user named.
 - **Current docs:** `map_site` with a search word, or `search_web` limited to the docs domain, then `scrape_url` on the right page. Quote the lines you used.
-- **Who is this business:** `lookup_brand` with `"kyb"` in `include`.
+- **Who is this business:** call `lookup_brand` with `include: ["kyb"]` once. Show suggested MCC and NAICS 2022 codes with a supporting quote. Flag missing evidence for review.
 
 Write tables in standard Markdown: a header row, then a separator row made of plain hyphens and pipes (`| --- | --- |`), never dashes of any other kind, or the table will not render. Search snippets can be days or months old, so take prices, stock and other fast-changing facts from the page itself, never from a snippet. If a page could not be read, say so plainly and offer the next best source. Do not invent values to fill a table.
 
 ## 4. Nothing that keeps spending
 
-Setup never starts anything that runs or spends after this conversation. Do not create a monitor, a crawl or a batch here, and do not suggest one as the first result.
+Setup never starts anything that runs or spends after this conversation. A preview is a single check. Never save a monitor, start a crawl or run a batch without separate confirmation.
 
 One small read or lookup is billed in credits from the user's balance and needs no extra confirmation. If the user asks to be told when a page changes, that is a monitor: preview it first with `create_monitor` and `dry_run: true` (passing `url`, a clear `prompt` naming what to watch and when to alert, and `interval_sec`, for example `{"url": "https://gainflow.ai/pricing", "prompt": "Alert when the Starter plan price changes", "interval_sec": 86400, "dry_run": true}`). Explain that saving a monitor checks on a schedule and spends credits on every check until they delete it, show the live `observed` values, `example_alert`, check interval and `estimated_credits_per_month`, and call `create_monitor` without `dry_run` only after a clear yes (within 10 minutes this reuses the preview snapshot at 0 extra credits).
 
