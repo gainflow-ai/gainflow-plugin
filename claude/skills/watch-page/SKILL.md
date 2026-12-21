@@ -15,10 +15,13 @@ Match an active destination by name, including workspace and channel for Slack. 
 
 ## 1. Write a clear alert rule (`prompt`)
 
-A good `prompt` names both **what to watch** and **when to alert**:
+A good `prompt` names both **what to watch** and **when to alert**. Concrete numeric thresholds and quoted text checks compile into deterministic rules that run at 0 extra AI credits per check:
 
 - Good: `"Alert when the Starter plan price changes"`
+- Good: `"Alert when the Pro plan price drops below $15"`
 - Good: `"Alert when any plan price drops; ignore copy tweaks"`
+- Good: `'Alert when stock says "In Stock"'`
+- Good: `'Alert when changelog mentions "Breaking"'`
 - Good: `"Alert when a new release version is published"`
 - Weak: `"Watch this page"` (too vague; fires on small layout or copy edits)
 
@@ -40,12 +43,12 @@ When the user wants to see how alerts work before pointing at their own page, ru
 1. If the user gave a site or page type instead of an exact URL (a pricing page, changelog, GitHub repo, or status page), call `list_monitor_recipes` and `resolve_monitor_recipe` first to find the right URL.
 2. Call `create_monitor` with `url`, a clear `prompt`, `interval_sec` (default `86400` for daily checks unless the user asks for faster; minimum `300` seconds), and `dry_run: true`.
 3. Show the user what Gainflow found on the live page:
-   - the live `observed` values currently on the page,
+   - the live `observed` values currently on the page (including detected `value_kind`, `numeric_value` and `currency` when present),
    - the `example_alert` preview,
    - the check interval and `estimated_credits_per_month`.
    Confirm the schedule and the chosen delivery by name. Without destinations, changes are recorded only in Gainflow.
 4. Only after a clear yes, call `create_monitor` again with the same `url`, `prompt`, `interval_sec` (and optional `destination_ids`) without `dry_run`. Within 10 minutes Gainflow reuses the preview snapshot at 0 extra credits.
-5. Report the saved monitor's live `observed` values and tell the user how to check changes later (`list_monitor_events`), check now (`run_monitor`), pause (`update_monitor`) or stop watching (`delete_monitor`).
+5. Report the saved monitor's live `observed` values, `compiled_rule` and `rule_evaluation` (`mode: "deterministic"` or `"ai"`, and whether `matches_current_value` is already true), then tell the user how to check changes later (`list_monitor_events`), check now (`run_monitor`), pause (`update_monitor`) or stop watching (`delete_monitor`).
 
 ## Rules
 
