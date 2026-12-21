@@ -13,9 +13,9 @@ Call `list_destinations` for a lookup or before setting `destination_ids`. Filte
 
 Match an active destination by name, including workspace and channel for Slack. Ask the user to choose if ambiguous. If none matches, point them to https://app.gainflow.ai/destinations and retry after setup. Never guess IDs or silently omit requested alerts. For a routing change, use `get_monitor` first. The list in `update_monitor` replaces all destinations, so preserve existing ones unless the user asks to remove them.
 
-## 1. Write a clear alert rule (`prompt`)
+## 1. Write a clear alert rule (`prompt` or `threshold`)
 
-A good `prompt` names both **what to watch** and **when to alert**. Concrete numeric thresholds and quoted text checks compile into deterministic rules that run at 0 extra AI credits per check:
+A good `prompt` names both **what to watch** and **when to alert**. Concrete numeric thresholds and quoted text checks compile into deterministic rules that run at 0 extra AI credits per check. For explicit numeric targets on a watched numeric part, you can also pass `threshold` directly, e.g. `{"op": "lt", "value": 15, "part_key": "pro_price", "currency": "USD"}` (`op`: `lt`, `lte`, `gt` or `gte`; pass `threshold: null` in `update_monitor` to clear it):
 
 - Good: `"Alert when the Starter plan price changes"`
 - Good: `"Alert when the Pro plan price drops below $15"`
