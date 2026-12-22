@@ -5,3 +5,11 @@ dist/
 opencode/skills/
 opencode/LICENSE
 opencode/package-lock.json
+dsh/lib/
+dsh/skills/
+dsh/LICENSE
+dsh/icon.svg
+dsh/package-lock.json
+pi/skills/
+pi/LICENSE
+pi/package-lock.json

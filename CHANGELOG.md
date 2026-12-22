@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- DeepSeek Harness plugin `dsh-plugin-gainflow` in `dsh/`: the MCP server with a sign-in card on the Plugins page, and the skills.
+- Pi package `pi-gainflow` in `pi/`: the MCP server and the skills.
+
 ## 1.2.8 (2026-12-22)
 
 - Antigravity plugin: `.antigravity-plugin/plugin.json` and `mcp_config.json`, with the shared `skills/`.

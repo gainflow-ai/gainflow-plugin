@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="Gainflow" width="96" height="96">
 </p>
 
-# Gainflow for Claude, ChatGPT, Antigravity, OpenCode, Gemini CLI and Grok Build
+# Gainflow for Claude, ChatGPT, Antigravity, OpenCode, DeepSeek Harness, Pi, Gemini CLI and Grok Build
 
 Live web data for your coding agent. [Gainflow](https://gainflow.ai) reads public web pages as they are right now and returns clean Markdown or JSON, including pages that need a full browser and PDFs. It also searches the web, maps and crawls sites, returns brand kits with KYB audits, and watches pages for changes.
 
@@ -68,6 +68,22 @@ opencode mcp auth gainflow
 ```
 
 The package lives in [`opencode/`](opencode), with setup for OpenCode 1 and for CI.
+
+### DeepSeek Harness
+
+```bash
+dsh plugin --profile web add dsh-plugin-gainflow
+```
+
+Start `dsh web`, open **Plugins → Gainflow** and press **Connect Gainflow**. The package lives in [`dsh/`](dsh).
+
+### Pi
+
+```bash
+pi install npm:pi-gainflow
+```
+
+Start `pi` and run `/mcp login gainflow`. The package lives in [`pi/`](pi).
 
 ### T3 Code
 

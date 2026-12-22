@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gainflow",
+    "description": "将网页读取为 Markdown 或 JSON，监控网页变化，获取公司的 logo、配色、字体和 DESIGN.md。"
+  }
+}
