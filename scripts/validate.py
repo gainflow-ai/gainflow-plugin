@@ -135,12 +135,25 @@ if load_json("opencode/package.json").get("name") != "opencode-gainflow":
 if f'"{MCP_URL}"' not in (ROOT / "opencode/index.ts").read_text():
     fail(f"opencode/index.ts must connect to {MCP_URL}")
 
+# The DeepSeek Harness and Pi packages (dsh/ and pi/, published to npm).
+for folder, package, source in (("dsh", "dsh-plugin-gainflow", "dsh/src/index.ts"), ("pi", "pi-gainflow", "pi/index.ts")):
+    if load_json(f"{folder}/package.json").get("name") != package:
+        fail(f"{folder}/package.json must be named {package}")
+    if f'"{MCP_URL}"' not in (ROOT / source).read_text():
+        fail(f"{source} must connect to {MCP_URL}")
+if load_json("dsh/package.json").get("dsh", {}).get("bundle", {}).get("patch") != "./cordis.patch.yml":
+    fail("dsh/package.json: dsh.bundle.patch must be ./cordis.patch.yml, or DeepSeek Harness does not load the plugin")
+if "pi-package" not in load_json("pi/package.json").get("keywords", []):
+    fail("pi/package.json: the keyword pi-package lists it on pi.dev/packages")
+
 # The skill is a verbatim copy of gainflow.ai/skill.md and is checked where it is written.
 own_copy = [ROOT / "README.md", ROOT / "GEMINI.md", ROOT / "CHANGELOG.md", ROOT / "gemini-extension.json",
             ROOT / ".cursor-plugin/plugin.json", *(ROOT / "rules").glob("*.mdc"), *(ROOT / "commands").rglob("*.*"),
             *(path for path in (ROOT / "skills").glob("*/SKILL.md") if path.parent.name != "gainflow"),
             ROOT / "chatgpt/plugin.json", ROOT / ".antigravity-plugin/plugin.json",
-            ROOT / "opencode/README.md", ROOT / "opencode/package.json", ROOT / "opencode/index.ts"]
+            ROOT / "opencode/README.md", ROOT / "opencode/package.json", ROOT / "opencode/index.ts",
+            *(ROOT / "dsh").glob("*.*"), *(ROOT / "dsh/src").glob("*.ts"), *(ROOT / "dsh/locale").glob("*.json"),
+            ROOT / "pi/README.md", ROOT / "pi/package.json", ROOT / "pi/index.ts"]
 for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
     fields = front_matter(path)
     if fields.get("name") != path.parent.name or not fields.get("description"):

@@ -1,0 +1,40 @@
+{
+  "name": "pi-gainflow",
+  "version": "1.0.0",
+  "description": "Gainflow for Pi: read web pages as Markdown or JSON, watch pages for changes, and get brand kits and DESIGN.md files",
+  "type": "module",
+  "files": ["index.ts", "skills", "README.md", "LICENSE"],
+  "keywords": ["pi-package", "pi", "gainflow", "mcp", "web-scraping", "markdown", "page-monitoring", "brand", "design-system"],
+  "pi": {
+    "extensions": ["./index.ts"],
+    "skills": ["./skills"],
+    "image": "https://raw.githubusercontent.com/gainflow-ai/gainflow-plugin/main/assets/logo.png"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Gainflow",
+    "url": "https://gainflow.ai"
+  },
+  "homepage": "https://github.com/gainflow-ai/gainflow-plugin/tree/main/pi#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gainflow-ai/gainflow-plugin.git",
+    "directory": "pi"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "rm -rf skills && cp -R ../skills skills && rm -rf skills/get-started && cp ../LICENSE LICENSE",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.11.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
