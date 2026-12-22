@@ -115,11 +115,32 @@ chatgpt_server = load_json("chatgpt/mcp.json").get("mcpServers", {}).get("gainfl
 if chatgpt_server.get("url") != MCP_URL:
     fail(f"chatgpt/mcp.json: mcpServers.gainflow.url must be {MCP_URL}")
 
+# The Antigravity plugin: manifest, mcp_config.json and the shared skills/.
+antigravity = load_json(".antigravity-plugin/plugin.json")
+if antigravity.get("name") != "gainflow" or antigravity.get("version") != gemini.get("version"):
+    fail(".antigravity-plugin/plugin.json must be named gainflow and share the version of the other manifests")
+for key in ("displayName", "description", "author", "logo"):
+    if not antigravity.get(key):
+        fail(f".antigravity-plugin/plugin.json: {key} is required by the Marketplace")
+if not (ROOT / antigravity.get("logo", "missing")).is_file():
+    fail(".antigravity-plugin/plugin.json: logo must be a file in this repository")
+if not 1 <= len(antigravity.get("suggestedPrompts", [])) <= 3:
+    fail(".antigravity-plugin/plugin.json: one to three suggestedPrompts")
+if load_json("mcp_config.json").get("mcpServers", {}).get("gainflow") != {"url": MCP_URL}:
+    fail(f"mcp_config.json: mcpServers.gainflow must be a remote server at {MCP_URL}")
+
+# The OpenCode package (opencode/, published to npm as opencode-gainflow).
+if load_json("opencode/package.json").get("name") != "opencode-gainflow":
+    fail("opencode/package.json must be named opencode-gainflow")
+if f'"{MCP_URL}"' not in (ROOT / "opencode/index.ts").read_text():
+    fail(f"opencode/index.ts must connect to {MCP_URL}")
+
 # The skill is a verbatim copy of gainflow.ai/skill.md and is checked where it is written.
 own_copy = [ROOT / "README.md", ROOT / "GEMINI.md", ROOT / "CHANGELOG.md", ROOT / "gemini-extension.json",
             ROOT / ".cursor-plugin/plugin.json", *(ROOT / "rules").glob("*.mdc"), *(ROOT / "commands").rglob("*.*"),
             *(path for path in (ROOT / "skills").glob("*/SKILL.md") if path.parent.name != "gainflow"),
-            ROOT / "chatgpt/plugin.json"]
+            ROOT / "chatgpt/plugin.json", ROOT / ".antigravity-plugin/plugin.json",
+            ROOT / "opencode/README.md", ROOT / "opencode/package.json", ROOT / "opencode/index.ts"]
 for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
     fields = front_matter(path)
     if fields.get("name") != path.parent.name or not fields.get("description"):
@@ -143,4 +164,4 @@ for path in (p for p in (ROOT / "claude-src").rglob("*") if p.is_file()):
 if errors:
     print("\n".join(f"error: {e}" for e in errors))
     sys.exit(1)
-print("ok: Gemini CLI extension and Grok Build plugin are valid")
+print("ok: every plugin manifest is valid")

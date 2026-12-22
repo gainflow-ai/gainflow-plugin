@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="Gainflow" width="96" height="96">
 </p>
 
-# Gainflow for Claude, ChatGPT, Gemini CLI and Grok Build
+# Gainflow for Claude, ChatGPT, Antigravity, OpenCode, Gemini CLI and Grok Build
 
 Live web data for your coding agent. [Gainflow](https://gainflow.ai) reads public web pages as they are right now and returns clean Markdown or JSON, including pages that need a full browser and PDFs. It also searches the web, maps and crawls sites, returns brand kits with KYB audits, and watches pages for changes.
 
@@ -52,13 +52,44 @@ python3 scripts/build-chatgpt-plugin.py
 
 It writes `dist/gainflow-chatgpt-plugin.zip`, uploaded as a new version at [platform.openai.com/plugins](https://platform.openai.com/plugins).
 
+### Antigravity
+
+```bash
+agy plugin install https://github.com/gainflow-ai/gainflow-plugin
+```
+
+Antigravity opens your browser to sign in the first time it uses a Gainflow tool.
+
+### OpenCode
+
+```bash
+opencode plugin add opencode-gainflow@latest
+opencode mcp auth gainflow
+```
+
+The package lives in [`opencode/`](opencode), with setup for OpenCode 1 and for CI.
+
+### T3 Code
+
+Open **Settings → Tools** and add an MCP server with this URL, or paste it into `mcpServers` in `~/.t3/userdata/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "gainflow": { "url": "https://mcp.gainflow.ai/mcp" }
+  }
+}
+```
+
+The first session that uses Gainflow shows a **Sign in** button.
+
 ### Other apps
 
-OpenCode and any client that supports remote MCP servers over HTTP: see [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
+Any client that supports remote MCP servers over HTTP: see [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
 
 ## Sign in
 
-Sign in with your Gainflow account in the browser window that opens (Google, GitHub or email). New accounts get 1,000 free credits; plans start at $19 a month on [gainflow.ai/pricing](https://gainflow.ai/pricing).
+Sign in with your Gainflow account in the browser window that opens (Google, GitHub or email). New accounts get 1,000 free credits every month; plans start at $19 a month on [gainflow.ai/pricing](https://gainflow.ai/pricing).
 
 Where there is no browser, such as CI, use an API key from [app.gainflow.ai/api-keys](https://app.gainflow.ai/api-keys) instead. In Gemini CLI:
 

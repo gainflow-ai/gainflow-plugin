@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "gainflow",
+  "displayName": "Gainflow",
+  "version": "1.2.6",
+  "description": "Live web data for your agent: read pages and PDFs as clean Markdown or JSON, get a company's logo, colors and fonts, and watch pages for changes.",
+  "author": {
+    "name": "Gainflow",
+    "url": "https://gainflow.ai"
+  },
+  "homepage": "https://docs.gainflow.ai/connect-ai-apps",
+  "repository": "https://github.com/gainflow-ai/gainflow-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["web data", "scrape", "markdown", "page monitoring", "brand kit", "logo", "design system", "web search", "mcp"],
+  "suggestedPrompts": [
+    "Use Gainflow to read https://gainflow.ai/pricing and list every plan with its monthly price and credits.",
+    "Use Gainflow to turn the design system of gainflow.ai into a DESIGN.md for this project.",
+    "Use Gainflow to preview a daily alert for price changes on https://gainflow.ai/pricing, without saving it."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "opencode-gainflow",
+  "version": "1.0.0",
+  "description": "Gainflow for OpenCode: read live web pages as Markdown or JSON, get brand kits and DESIGN.md files, and watch pages for changes",
+  "type": "module",
+  "main": "index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": ["index.ts", "skills", "README.md", "LICENSE"],
+  "keywords": ["opencode", "opencode-plugin", "gainflow", "mcp", "web-scraping", "markdown", "page-monitoring", "brand", "design-system"],
+  "license": "MIT",
+  "author": {
+    "name": "Gainflow",
+    "url": "https://gainflow.ai"
+  },
+  "homepage": "https://docs.gainflow.ai/integrations/opencode",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gainflow-ai/gainflow-plugin.git",
+    "directory": "opencode"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "opencode": "^1.18.29 || ^2.0.0"
+  },
+  "scripts": {
+    "build": "rm -rf skills && cp -R ../skills skills && rm -rf skills/get-started && cp ../LICENSE LICENSE",
+    "prepack": "npm run build",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.18.29",
+    "@opencode/plugin": "^2.6.7",
+    "@opencode/schema": "^2.6.7",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
