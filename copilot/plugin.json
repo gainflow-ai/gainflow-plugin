@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gainflow-brand-to-code",
+  "version": "1.0.0",
+  "description": "Move a company's colors, fonts and radii into the design tokens a repository already has, then check the changed lines for off-brand colors and low contrast.",
+  "author": {
+    "name": "Gainflow",
+    "url": "https://gainflow.ai"
+  },
+  "homepage": "https://docs.gainflow.ai",
+  "repository": "https://github.com/gainflow-ai/gainflow-plugin",
+  "license": "MIT",
+  "keywords": ["design-tokens", "branding", "theming", "tailwind", "css", "accessibility", "contrast", "mcp"]
+}

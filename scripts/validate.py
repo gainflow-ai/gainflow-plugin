@@ -146,6 +146,15 @@ if load_json("dsh/package.json").get("dsh", {}).get("bundle", {}).get("patch") !
 if "pi-package" not in load_json("pi/package.json").get("keywords", []):
     fail("pi/package.json: the keyword pi-package lists it on pi.dev/packages")
 
+# The GitHub Copilot plugin (copilot/, listed from this folder by github/awesome-copilot).
+copilot = load_json("copilot/plugin.json")
+if copilot.get("name") != "gainflow-brand-to-code" or len(copilot.get("keywords", [])) > 10:
+    fail("copilot/plugin.json must be named gainflow-brand-to-code and have at most 10 keywords")
+if load_json("copilot/mcp.json") != load_json("chatgpt/mcp.json"):
+    fail("copilot/mcp.json must match chatgpt/mcp.json, both are Agent Plugins server files")
+if front_matter(ROOT / "copilot/skills/brand-to-code/SKILL.md").get("name") != "brand-to-code":
+    fail("copilot/skills/brand-to-code/SKILL.md: name must be brand-to-code")
+
 # The skill is a verbatim copy of gainflow.ai/skill.md and is checked where it is written.
 own_copy = [ROOT / "README.md", ROOT / "GEMINI.md", ROOT / "CHANGELOG.md", ROOT / "gemini-extension.json",
             ROOT / ".cursor-plugin/plugin.json", *(ROOT / "rules").glob("*.mdc"), *(ROOT / "commands").rglob("*.*"),
@@ -153,7 +162,8 @@ own_copy = [ROOT / "README.md", ROOT / "GEMINI.md", ROOT / "CHANGELOG.md", ROOT 
             ROOT / "chatgpt/plugin.json", ROOT / ".antigravity-plugin/plugin.json",
             ROOT / "opencode/README.md", ROOT / "opencode/package.json", ROOT / "opencode/index.ts",
             *(ROOT / "dsh").glob("*.*"), *(ROOT / "dsh/src").glob("*.ts"), *(ROOT / "dsh/locale").glob("*.json"),
-            ROOT / "pi/README.md", ROOT / "pi/package.json", ROOT / "pi/index.ts"]
+            ROOT / "pi/README.md", ROOT / "pi/package.json", ROOT / "pi/index.ts",
+            ROOT / "copilot/README.md", ROOT / "copilot/plugin.json", *(ROOT / "copilot/skills").rglob("*.*")]
 for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
     fields = front_matter(path)
     if fields.get("name") != path.parent.name or not fields.get("description"):

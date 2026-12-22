@@ -85,6 +85,14 @@ pi install npm:pi-gainflow
 
 Start `pi` and run `/mcp login gainflow`. The package lives in [`pi/`](pi).
 
+### GitHub Copilot CLI
+
+```bash
+copilot plugin install gainflow-ai/gainflow-plugin:copilot
+```
+
+One skill: restyle a repository to a company's brand with the design tokens it already has, then check the changed lines. Details in [copilot/README.md](copilot/README.md).
+
 ### T3 Code
 
 Open **Settings → Tools** and add an MCP server with this URL, or paste it into `mcpServers` in `~/.t3/userdata/settings.json`:
