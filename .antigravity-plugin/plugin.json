@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "gainflow",
   "displayName": "Gainflow",
-  "version": "1.2.6",
+  "version": "1.2.8",
   "description": "Live web data for your agent: read pages and PDFs as clean Markdown or JSON, get a company's logo, colors and fonts, and watch pages for changes.",
   "author": {
     "name": "Gainflow",

@@ -10,7 +10,7 @@ In Claude, add the Gainflow plugin from the directory and connect Gainflow under
 /plugin install gainflow --marketplace gainflow-ai/gainflow-plugin
 ```
 
-Then run `/mcp` and sign in with your Gainflow account in the browser (Google, GitHub or email). No API key to paste. New accounts get 1,000 free credits; plans are on [gainflow.ai/pricing](https://gainflow.ai/pricing).
+Then run `/mcp` and sign in with your Gainflow account in the browser (Google, GitHub or email). No API key to paste. New accounts get 1,000 free credits every month; plans are on [gainflow.ai/pricing](https://gainflow.ai/pricing).
 
 ## What's inside
 
