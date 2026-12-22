@@ -4,6 +4,7 @@
 
 - DeepSeek Harness plugin `dsh-plugin-gainflow` in `dsh/`: the MCP server with a sign-in card on the Plugins page, and the skills.
 - Pi package `pi-gainflow` in `pi/`: the MCP server and the skills.
+- GitHub Copilot plugin `gainflow-brand-to-code` in `copilot/`: maps a company's brand onto the design tokens a repository already has and checks the changed lines.
 
 ## 1.2.8 (2026-12-22)
 
