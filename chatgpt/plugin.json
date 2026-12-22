@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gainflow",
-  "version": "1.2.6",
+  "version": "1.2.8",
   "description": "Get company logos, brand kits, design systems and KYB evidence from the web.",
   "author": {
     "name": "Gainflow"

@@ -4,7 +4,7 @@ The `gainflow` MCP server brings live web data into this session: public pages a
 
 ## Sign in
 
-The first Gainflow tool call opens a browser to sign in. If it does not, run `/mcp auth gainflow`. New accounts get 1,000 free credits; more at https://gainflow.ai/pricing. If a tool answers `INSUFFICIENT_CREDITS`, tell the user and stop.
+The first Gainflow tool call opens a browser to sign in. If it does not, run `/mcp auth gainflow`. New accounts get 1,000 free credits every month; more at https://gainflow.ai/pricing. If a tool answers `INSUFFICIENT_CREDITS`, tell the user and stop.
 
 ## Pick the tool by the job
 

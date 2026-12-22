@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.2.8 (2026-12-22)
 
 - Antigravity plugin: `.antigravity-plugin/plugin.json` and `mcp_config.json`, with the shared `skills/`.
 - OpenCode plugin `opencode-gainflow` in `opencode/`: adds the MCP server and the skills in one command, on OpenCode 1 and 2.
-- README: T3 Code setup, and the 1,000 free credits come every month.
+- README: T3 Code setup. The texts for Claude, Gemini CLI and OpenCode say that the 1,000 free credits come every month.
+- README: installs only from the places that carry the plugin today.
 
 ## 1.2.6 (2026-12-20)
 

@@ -6,7 +6,7 @@
 
 Live web data for your coding agent. [Gainflow](https://gainflow.ai) reads public web pages as they are right now and returns clean Markdown or JSON, including pages that need a full browser and PDFs. It also searches the web, maps and crawls sites, returns brand kits with KYB audits, and watches pages for changes.
 
-This repository is the Gainflow plugin for Claude and Claude Code, ChatGPT and Codex, and [Grok Build](https://cursor.com/marketplace), and the Gainflow extension for [Gemini CLI](https://geminicli.com). Each connects your agent to the hosted Gainflow MCP server at `https://mcp.gainflow.ai/mcp` and teach it when to use each tool.
+This repository is the Gainflow plugin for Claude and Claude Code, ChatGPT and Codex, and [Grok Build](https://docs.gainflow.ai/integrations/grok-build), and the Gainflow extension for [Gemini CLI](https://geminicli.com). Each connects your agent to the hosted Gainflow MCP server at `https://mcp.gainflow.ai/mcp` and teaches it when to use each tool.
 
 ## Install
 
@@ -20,7 +20,7 @@ Run `/mcp` to sign in to Gainflow in your browser. The skills then load when you
 
 ### Claude
 
-Add the Gainflow plugin from the [Claude directory](https://claude.ai/directory) and connect Gainflow under **Connectors** on the plugin's page. The Gainflow connector alone is also in the directory.
+Add the [Gainflow connector](https://claude.ai/directory/gainflow) from the Claude directory and sign in.
 
 ### Gemini CLI
 
@@ -32,7 +32,7 @@ Start `gemini`. The first Gainflow tool call opens your browser to sign in; you 
 
 ### Grok Build
 
-Install Gainflow from the [Grok Build Marketplace](https://cursor.com/marketplace), or load it from this repository:
+Load the plugin from this repository:
 
 ```bash
 git clone https://github.com/gainflow-ai/gainflow-plugin ~/.cursor/plugins/local/gainflow
@@ -108,10 +108,10 @@ A server in your own settings takes precedence over the one from the extension. 
 | Context | `GEMINI.md` | `rules/gainflow.mdc` | Which tool to pick for which job |
 | Skill `gainflow` | `skills/gainflow` | `skills/gainflow` | The REST API and SDKs, for when you write code against Gainflow |
 | Skill `get-started` | `skills/get-started` | `skills/get-started` | Setup: checks the connection, asks what you need once, delivers a first result |
-| Skills `price-comparison`, `brand-kit`, `company-brief`, `watch-page` | `skills/` | `skills/` | Live pricing tables, brand kits with DESIGN.md, company briefs, and page-change alerts |
-| Commands | `/gainflow:read-page`, `/gainflow:search-web`, `/gainflow:brand-kit`, `/gainflow:watch-page` | `/read-page`, `/search-web`, `/brand-kit`, `/watch-page` | Ready prompts for the most common jobs |
+| Skills `price-comparison`, `brand-kit`, `company-brief`, `kyb-review`, `merchant-codes`, `watch-page` | `skills/` | `skills/` | Live pricing tables, brand kits with DESIGN.md, company briefs, KYB reviews, MCC and NAICS codes, and page-change alerts |
+| Commands | `/gainflow:read-page`, `/gainflow:search-web`, `/gainflow:brand-kit`, `/gainflow:classify-merchant`, `/gainflow:watch-page` | `/read-page`, `/search-web`, `/brand-kit`, `/classify-merchant`, `/watch-page` | Ready prompts for the most common jobs |
 
-The skill is a copy of [gainflow.ai/skill.md](https://gainflow.ai/skill.md); a daily workflow copies it again when it changes.
+The `gainflow` skill is a copy of [gainflow.ai/skill.md](https://gainflow.ai/skill.md).
 
 ## Try it
 
