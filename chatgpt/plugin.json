@@ -1,44 +1,37 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gainflow",
-  "version": "1.2.8",
-  "description": "Get company logos, brand kits, design systems and KYB evidence from the web.",
+  "version": "1.3.3",
+  "description": "Get company logos, brand kits, design systems and KYB evidence from a website. Search, read and monitor pages.",
   "author": {
     "name": "Gainflow"
   },
   "keywords": [
-    "web scraping",
-    "scrape",
-    "markdown",
-    "web search",
-    "crawl",
-    "brand kit",
     "logo",
-    "kyb",
-    "mcc-classification",
-    "naics",
-    "mcc",
-    "page monitoring",
+    "brand kit",
     "design system",
     "DESIGN.md",
     "brand colors",
-    "website fonts",
-    "company verification"
+    "fonts",
+    "KYB",
+    "web search",
+    "web scraping",
+    "page monitoring"
   ],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/get-started/SKILL.md",
       "interface": {
         "displayName": "Gainflow",
-        "shortDescription": "Brand kits, design and KYB",
-        "longDescription": "Give Gainflow a company website to get its logo, colors and fonts, create a DESIGN.md for a coding agent, or review the business model and policies for KYB. Check the evidence and see what is missing. You can also search the web, read PDFs, compare prices and preview page change alerts.",
+        "shortDescription": "Logos, design systems and KYB",
+        "longDescription": "Start with a company website. Get its logo, brand colors and fonts, or create a DESIGN.md that a coding agent can use. For a preliminary KYB review, see what the company sells, which policies it publishes and what still needs verification. Gainflow also searches the web, reads pages and PDFs, compares prices and monitors changes.",
         "developerName": "Gainflow",
         "category": "Productivity",
         "capabilities": [
-          "Logo and brand kits",
+          "Logos and brand kits",
           "Design systems",
           "KYB website reviews",
-          "Live web search",
+          "Web search",
           "Page and PDF reading",
           "Change monitoring"
         ],
@@ -47,9 +40,9 @@
         "termsOfServiceURL": "https://gainflow.ai/terms",
         "supportURL": "https://docs.gainflow.ai/support",
         "defaultPrompt": [
-          "Use Gainflow to get the logo files, brand colors and fonts from gainflow.ai.",
-          "Use Gainflow to turn the design system of gainflow.ai into a DESIGN.md for my coding agent.",
-          "Use Gainflow for a KYB review of gainflow.ai. Show company details, policies, risks and missing evidence."
+          "Get the logo, brand colors and fonts from gainflow.ai with Gainflow.",
+          "Turn the design system of gainflow.ai into a DESIGN.md with Gainflow.",
+          "Use Gainflow to review gainflow.ai for KYB. Show evidence and gaps."
         ],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png"
