@@ -44,7 +44,7 @@ Then run **Developer: Reload Window** and open **Customize** to check that the G
 
 Install [Gainflow from the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b167d26d7208191b0f874724f448086). After installing, run the setup the app offers: it starts the `get-started` skill, which checks the connection and gets you a first result. Later, type `@Gainflow` at the start of a message.
 
-The package OpenAI reviews is built from `chatgpt/`, `skills/` and `assets/`:
+The package OpenAI reviews is built from `chatgpt/` and `assets/`. It has its own skills in `chatgpt/skills/` and its own version number:
 
 ```bash
 python3 scripts/build-chatgpt-plugin.py

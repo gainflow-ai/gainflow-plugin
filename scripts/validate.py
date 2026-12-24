@@ -86,18 +86,16 @@ for name in sorted(gemini_commands):
     if not data.get("description") or "{{args}}" not in data.get("prompt", ""):
         fail(f"{path.relative_to(ROOT)}: needs a description and a prompt with {{{{args}}}}")
 
-# The ChatGPT and Codex package (chatgpt/, zipped by scripts/build-chatgpt-plugin.py).
+# The ChatGPT and Codex package (chatgpt/, zipped by scripts/build-chatgpt-plugin.py). It has its own skills
+# and its own version, the one published in OpenAI's directory.
 chatgpt = load_json("chatgpt/plugin.json")
 openai = chatgpt.get("extensions", {}).get("com.openai", {})
 interface = openai.get("interface", {})
-if chatgpt.get("name") != "gainflow" or chatgpt.get("version") != gemini.get("version"):
-    fail("chatgpt/plugin.json must be named gainflow and share the version of the other manifests")
+if chatgpt.get("name") != "gainflow" or not re.fullmatch(r"\d+\.\d+\.\d+", chatgpt.get("version", "")):
+    fail("chatgpt/plugin.json must be named gainflow and have a version such as 1.3.3")
 onboarding = openai.get("onboardingSkill", "")
-if not onboarding.startswith("./skills/") or not (ROOT / onboarding).exists():
+if not onboarding.startswith("./skills/") or not (ROOT / "chatgpt" / onboarding).is_file():
     fail("chatgpt/plugin.json: onboardingSkill must point at a packaged skills/<name>/SKILL.md")
-started = front_matter(ROOT / "skills/get-started/SKILL.md")
-if started.get("name") != "get-started" or not started.get("description"):
-    fail("skills/get-started/SKILL.md needs name: get-started and a description")
 prompts = interface.get("defaultPrompt") or []
 if not 1 <= len(prompts) <= 3 or not all("Gainflow" in prompt for prompt in prompts):
     fail("chatgpt/plugin.json: one to three starter prompts, each naming Gainflow")
@@ -159,12 +157,12 @@ if front_matter(ROOT / "copilot/skills/brand-to-code/SKILL.md").get("name") != "
 own_copy = [ROOT / "README.md", ROOT / "GEMINI.md", ROOT / "CHANGELOG.md", ROOT / "gemini-extension.json",
             ROOT / ".cursor-plugin/plugin.json", *(ROOT / "rules").glob("*.mdc"), *(ROOT / "commands").rglob("*.*"),
             *(path for path in (ROOT / "skills").glob("*/SKILL.md") if path.parent.name != "gainflow"),
-            ROOT / "chatgpt/plugin.json", ROOT / ".antigravity-plugin/plugin.json",
+            ROOT / "chatgpt/plugin.json", *(ROOT / "chatgpt/skills").rglob("*.md"), ROOT / ".antigravity-plugin/plugin.json",
             ROOT / "opencode/README.md", ROOT / "opencode/package.json", ROOT / "opencode/index.ts",
             *(ROOT / "dsh").glob("*.*"), *(ROOT / "dsh/src").glob("*.ts"), *(ROOT / "dsh/locale").glob("*.json"),
             ROOT / "pi/README.md", ROOT / "pi/package.json", ROOT / "pi/index.ts",
             ROOT / "copilot/README.md", ROOT / "copilot/plugin.json", *(ROOT / "copilot/skills").rglob("*.*")]
-for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
+for path in sorted([*(ROOT / "skills").glob("*/SKILL.md"), *(ROOT / "chatgpt/skills").glob("*/SKILL.md")]):
     fields = front_matter(path)
     if fields.get("name") != path.parent.name or not fields.get("description"):
         fail(f"{path.relative_to(ROOT)}: name must be {path.parent.name} and a description is required")
