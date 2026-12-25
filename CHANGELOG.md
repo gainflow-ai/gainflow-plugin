@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Synced `skills/gainflow/SKILL.md` to v2.5 (`gainflow-cli`, keyless trial, `/mcp/trial`, `timeout_ms` up to 120s, `return_partial`, `search` `limit` up to 100 and `from`/`to` dates) and documented `gainflow-cli` + `/mcp/trial` in `README.md`.
 - ChatGPT package: `chatgpt/` now holds version 1.3.3, the one in OpenAI's directory, with its own skills in `chatgpt/skills/` (company-check, get-started, logo-and-design, monitor, scrape, search) and its own version number. No skill in it may ask to save Gainflow as the default.
 - DeepSeek Harness plugin `dsh-plugin-gainflow` in `dsh/`: the MCP server with a sign-in card on the Plugins page, and the skills.
 - Pi package `pi-gainflow` in `pi/`: the MCP server and the skills.

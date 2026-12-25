@@ -107,6 +107,17 @@ Open **Settings → Tools** and add an MCP server with this URL, or paste it int
 
 The first session that uses Gainflow shows a **Sign in** button.
 
+### Terminal CLI (no key needed to try)
+
+Try a single page or web search from any terminal or shell coding agent without signing up:
+
+```bash
+npx -y gainflow-cli@latest scrape https://gainflow.ai/pricing --keyless
+npx -y gainflow-cli@latest search "web scraping api" --limit 3 --keyless
+```
+
+Install globally (`npm i -g gainflow-cli`) and run `gainflow login` for 1,000 free credits every month and full commands (`crawl`, `batch`, `map`, `brand`, `monitor`). For keyless MCP testing (`scrape_url` and `search_web`), point any Streamable HTTP MCP client at `https://mcp.gainflow.ai/mcp/trial`.
+
 ### Other apps
 
 Any client that supports remote MCP servers over HTTP: see [Connect AI apps](https://docs.gainflow.ai/connect-ai-apps).
