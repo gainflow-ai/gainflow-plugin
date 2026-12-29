@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Synced `skills/gainflow/SKILL.md` to v2.6 with YouTube video transcripts (1 credit, original language, manual-over-auto, language selection, timestamps, structured `formats: ["transcript"]`), and updated connector skills & commands (`chatgpt/skills/scrape`, `commands/read-page`, `rules/gainflow.mdc`, `GEMINI.md`, `claude/` 1.2.9, `chatgpt/` 1.3.4, `opencode/` 1.0.1, `dsh/` 1.0.1, `pi/` 1.0.1) so agents know `scrape_url` reads YouTube transcripts.
 - Synced `skills/gainflow/SKILL.md` to v2.5 (`gainflow-cli`, keyless trial, `/mcp/trial`, `timeout_ms` up to 120s, `return_partial`, `search` `limit` up to 100 and `from`/`to` dates) and documented `gainflow-cli` + `/mcp/trial` in `README.md`.
 - ChatGPT package: `chatgpt/` now holds version 1.3.3, the one in OpenAI's directory, with its own skills in `chatgpt/skills/` (company-check, get-started, logo-and-design, monitor, scrape, search) and its own version number. No skill in it may ask to save Gainflow as the default.
 - DeepSeek Harness plugin `dsh-plugin-gainflow` in `dsh/`: the MCP server with a sign-in card on the Plugins page, and the skills.

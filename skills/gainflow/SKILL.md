@@ -1,16 +1,16 @@
 ---
 name: gainflow
-description: "Use Gainflow when the user needs live web data: a page or PDF as Markdown or JSON (JavaScript apps included), current prices, stock and listings read from store and marketplace pages, web search, site maps and crawls, brand logos, colors, fonts and DESIGN.md, merchant classification from a domain (KYB, MCC and NAICS 2022), or watching a page for changes. Also use when the user integrates the Gainflow API, SDKs or MCP server (https://api.gainflow.ai, https://mcp.gainflow.ai/mcp)."
+description: "Use Gainflow when the user needs live web data: a page, PDF or YouTube video transcript (with timestamps and language choice) as Markdown or JSON (JavaScript apps included), current prices, stock and listings read from store and marketplace pages, web search, site maps and crawls, brand logos, colors, fonts and DESIGN.md, merchant classification from a domain (KYB, MCC and NAICS 2022), or watching a page for changes. Also use when the user integrates the Gainflow API, SDKs or MCP server (https://api.gainflow.ai, https://mcp.gainflow.ai/mcp)."
 license: MIT
 metadata:
   author: gainflow
-  version: "2.5"
-  last_verified: "2026-12-25"
+  version: "2.6"
+  last_verified: "2026-12-29"
 ---
 
 # Gainflow
 
-Gainflow reads public web pages as they are right now and returns clean Markdown or JSON, looks up a company's brand kit and KYB codes from its domain, searches the web, maps and crawls sites, and watches pages for changes. One account works over REST, the CLI (`gainflow-cli`), the TypeScript and Python SDKs, webhooks and a hosted MCP server.
+Gainflow reads public web pages, PDFs and YouTube videos (with spoken transcripts and timestamps) as they are right now and returns clean Markdown or JSON, looks up a company's brand kit and KYB codes from its domain, searches the web, maps and crawls sites, and watches pages for changes. One account works over REST, the CLI (`gainflow-cli`), the TypeScript, Python and Go SDKs, webhooks and a hosted MCP server.
 
 - **CLI (works keyless for quick tests):** `npx -y gainflow-cli@latest scrape https://gainflow.ai/pricing --keyless` or `npm i -g gainflow-cli` (`gainflow login`, `gainflow scrape`, `gainflow search`, `gainflow map`, `gainflow crawl`, `gainflow batch`, `gainflow brand`, `gainflow monitor`; docs: `https://docs.gainflow.ai/sdks/cli`)
 - **REST API:** `https://api.gainflow.ai` (Bearer API key `gf_live_...`)
@@ -69,7 +69,8 @@ Choose the narrowest call that returns what the task needs. REST paths are on `h
 
 | Task                                                        | REST call or option                                                                                                                                                                               | MCP tool                                         | Docs                     |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------ |
-| One page or PDF as Markdown                                 | `POST /v1/scrape` `{"url", "formats": ["markdown"]}`                                                                                                                                              | `scrape_url`                                     | `/features/scrape`       |
+| One page, PDF or YouTube video as Markdown                  | `POST /v1/scrape` `{"url", "formats": ["markdown"]}` (YouTube URLs include spoken transcript with `[MM:SS]` timestamps at 1 credit)                                                               | `scrape_url`                                     | `/features/scrape`       |
+| YouTube transcript language, no timestamps, or segments     | `transcript: {"language": "pl", "timestamps": true}` (or `false` to omit), `formats: ["markdown", "transcript"]` for structured `data.transcript.segments` (1 credit, same on batches)            | `scrape_url`, `create_batch`                     | `/features/scrape`       |
 | HTML, links, images or a screenshot of a page               | `formats`: `html`, `raw_html`, `links`, `images`, `screenshot`                                                                                                                                    | `scrape_url`                                     | `/features/scrape`       |
 | Known CSS selectors to JSON fields (no extra cost)          | `parse: {"price": ".price"}`                                                                                                                                                                      | `scrape_url`                                     | `/features/scrape`       |
 | Fields described in words or a JSON Schema (+4 credits)     | `extract: {"prompt", "schema"}`                                                                                                                                                                   | `scrape_url`                                     | `/features/scrape`       |
@@ -109,7 +110,7 @@ Choose the narrowest call that returns what the task needs. REST paths are on `h
 
 ### Routing rules
 
-- **Facts that live on a page** (prices, stock, listings, auctions, reviews, tables, contact details) come from `scrape_url` or `POST /v1/scrape`. Search snippets come from an index and can be days or months old: never answer price, stock, availability or "right now" questions from snippets alone.
+- **Facts that live on a page or YouTube video** (prices, stock, listings, auctions, reviews, tables, YouTube spoken transcripts, contact details) come from `scrape_url` or `POST /v1/scrape`. On YouTube URLs (`watch`, `youtu.be`, Shorts, finished livestreams), `scrape_url` returns the full spoken transcript with timestamps in the video's original language by default (preferring manual captions over auto-generated) at 1 credit; pass `transcript: {"language": "pl"}` to pick a caption language or `formats: ["markdown", "transcript"]` for structured segments. Search snippets come from an index and can be days or months old: never answer price, stock, availability or "right now" questions from snippets alone.
 - **Store, marketplace or catalog questions** ("cheapest ...", "auctions ending today", "homes under $400k"): read the site's own search results page (its search URL with the user's query) instead of searching the web, then open single offers when you need their details.
 - **More than about 5 pages:** use a batch or a crawl, not a loop of single scrapes, and page through results with `next_cursor`.
 - **A purpose-built call beats a general scrape:** use a brand lookup for logos, colors and KYB, and a monitor for change tracking.
@@ -235,7 +236,7 @@ Every paid answer reports `meta.credits_used` and `meta.credits_remaining` (also
 
 | Call                                                          | Credits                                                                            |
 | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Scrape a page or PDF, live or from cache                      | 1, 2 for more complex pages (picked automatically)                                 |
+| Scrape a page, PDF or YouTube video (with transcript), live or from cache | 1, 2 for more complex pages (picked automatically) |
 | `extract` on a scrape                                         | +4                                                                                 |
 | Long PDFs beyond 20 pages (text PDFs, up to 200 pages)        | +1 per 20 additional pages (pages already billed by OCR excluded)                  |
 | PDF OCR (`auto` / `force`), when it runs                      | +1 a page                                                                          |

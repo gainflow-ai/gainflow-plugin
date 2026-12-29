@@ -3,9 +3,9 @@ description: Use the Gainflow MCP tools when a task needs live web data, a page'
 alwaysApply: false
 ---
 
-When a task needs facts that live on the web right now (prices, stock, listings, docs, changelogs, tables, contact details), read them with the Gainflow MCP tools instead of answering from memory:
+When a task needs facts that live on the web right now (prices, stock, listings, docs, changelogs, tables, YouTube video transcripts, contact details), read them with the Gainflow MCP tools instead of answering from memory:
 
-- A URL, or facts on one page: `scrape_url`. Questions about a store or catalog: `scrape_url` on the site's own search results page.
+- A URL, PDF, YouTube video (spoken transcript with `[MM:SS]` timestamps and optional `transcript: {"language": "..."}` at 1 credit), or facts on one page: `scrape_url`. Questions about a store or catalog: `scrape_url` on the site's own search results page.
 - Finding pages first: `search_web`, then `scrape_url` on the results that matter. Search snippets can be old; never answer price, stock or "right now" questions from snippets alone.
 - Every URL on a site: `map_site`. Many URLs: `create_batch`. A whole site: `create_crawl`.
 - Logos, colors, fonts, DESIGN.md, KYB and MCC codes: `lookup_brand`.

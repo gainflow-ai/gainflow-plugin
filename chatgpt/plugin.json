@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gainflow",
-  "version": "1.3.3",
-  "description": "Get company logos, brand kits, design systems and KYB evidence from a website. Search, read and monitor pages.",
+  "version": "1.3.4",
+  "description": "Get company logos, brand kits, design systems and KYB evidence from a website. Search, read pages, PDFs and YouTube transcripts, and monitor changes.",
   "author": {
     "name": "Gainflow"
   },
@@ -16,6 +16,7 @@
     "KYB",
     "web search",
     "web scraping",
+    "youtube transcript",
     "page monitoring"
   ],
   "extensions": {
@@ -24,7 +25,7 @@
       "interface": {
         "displayName": "Gainflow",
         "shortDescription": "Logos, design systems and KYB",
-        "longDescription": "Start with a company website. Get its logo, brand colors and fonts, or create a DESIGN.md that a coding agent can use. For a preliminary KYB review, see what the company sells, which policies it publishes and what still needs verification. Gainflow also searches the web, reads pages and PDFs, compares prices and monitors changes.",
+        "longDescription": "Start with a company website. Get its logo, brand colors and fonts, or create a DESIGN.md that a coding agent can use. For a preliminary KYB review, see what the company sells, which policies it publishes and what still needs verification. Gainflow also searches the web, reads pages, PDFs and YouTube video transcripts, compares prices and monitors changes.",
         "developerName": "Gainflow",
         "category": "Productivity",
         "capabilities": [
@@ -32,7 +33,7 @@
           "Design systems",
           "KYB website reviews",
           "Web search",
-          "Page and PDF reading",
+          "Pages, PDFs and YouTube transcripts",
           "Change monitoring"
         ],
         "websiteURL": "https://gainflow.ai",

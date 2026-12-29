@@ -1,7 +1,7 @@
 {
   "name": "pi-gainflow",
-  "version": "1.0.0",
-  "description": "Gainflow for Pi: read web pages as Markdown or JSON, watch pages for changes, and get brand kits and DESIGN.md files",
+  "version": "1.0.1",
+  "description": "Gainflow for Pi: read web pages, PDFs and YouTube transcripts as Markdown or JSON, watch pages for changes, and get brand kits and DESIGN.md files",
   "type": "module",
   "files": ["index.ts", "skills", "README.md", "LICENSE"],
   "keywords": ["pi-package", "pi", "gainflow", "mcp", "web-scraping", "markdown", "page-monitoring", "brand", "design-system"],

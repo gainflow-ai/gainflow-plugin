@@ -1,8 +1,8 @@
 {
   "name": "gainflow",
   "displayName": "Gainflow",
-  "version": "1.2.8",
-  "description": "Turn web pages into tables, track price changes, get brand kits and DESIGN.md, and review merchant websites for KYB.",
+  "version": "1.2.9",
+  "description": "Turn web pages, PDFs and YouTube transcripts into clean text or tables, track price changes, get brand kits and DESIGN.md, and review merchant websites for KYB.",
   "author": {
     "name": "Gainflow",
     "url": "https://gainflow.ai"
