@@ -234,22 +234,22 @@ with GainflowClient() as gf:
 
 Every paid answer reports `meta.credits_used` and `meta.credits_remaining` (also the `X-Credits-Remaining` header). Prices as of 2026-12-11; `https://docs.gainflow.ai/credits` and `GET /v1/billing/prices` are always current.
 
-| Call                                                          | Credits                                                                            |
-| ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Scrape a page, PDF or YouTube video (with transcript), live or from cache | 1, 2 for more complex pages (picked automatically) |
-| `extract` on a scrape                                         | +4                                                                                 |
-| Long PDFs beyond 20 pages (text PDFs, up to 200 pages)        | +1 per 20 additional pages (pages already billed by OCR excluded)                  |
-| PDF OCR (`auto` / `force`), when it runs                      | +1 a page                                                                          |
-| PDF enhanced vision (`ocr: "enhanced"`)                       | +3 per chart/table/scan page (remaining text pages follow 20-page tier)            |
-| CSS `parse`, selectors, actions, screenshots                  | 0 extra                                                                            |
-| Search                                                        | 2, +1 for each result read with `scrape_options`                                   |
-| Map a site                                                    | 1                                                                                  |
-| Batch or crawl                                                | 1 per page the site answers (0 for blocked or no-answer), 2 for more complex pages |
-| Brand lookup or `DESIGN.md`                                   | 5 credits, KYB audit included (0 when the page cannot be read)                     |
-| Brand batch                                                   | 5 credits, KYB audit included, per domain                                          |
-| Monitor check, the first one too                              | 1, 2 for more complex pages; +1 on a change when the monitor has a `prompt`        |
-| Monitor setup (`dry_run: true`) or initial check              | 1, 2 for more complex pages; 0 extra on 10-minute cache reuse                      |
-| Logo URL, estimates, balance, usage, stored results, webhooks | 0                                                                                  |
+| Call                                                                      | Credits                                                                            |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Scrape a page, PDF or YouTube video (with transcript), live or from cache | 1, 2 for more complex pages (picked automatically)                                 |
+| `extract` on a scrape                                                     | +4                                                                                 |
+| Long PDFs beyond 20 pages (text PDFs, up to 200 pages)                    | +1 per 20 additional pages (pages already billed by OCR excluded)                  |
+| PDF OCR (`auto` / `force`), when it runs                                  | +1 a page                                                                          |
+| PDF enhanced vision (`ocr: "enhanced"`)                                   | +3 per chart/table/scan page (remaining text pages follow 20-page tier)            |
+| CSS `parse`, selectors, actions, screenshots                              | 0 extra                                                                            |
+| Search                                                                    | 2, +1 for each result read with `scrape_options`                                   |
+| Map a site                                                                | 1                                                                                  |
+| Batch or crawl                                                            | 1 per page the site answers (0 for blocked or no-answer), 2 for more complex pages |
+| Brand lookup or `DESIGN.md`                                               | 5 credits, KYB audit included (0 when the page cannot be read)                     |
+| Brand batch                                                               | 5 credits, KYB audit included, per domain                                          |
+| Monitor check, the first one too                                          | 1, 2 for more complex pages; +1 on a change when the monitor has a `prompt`        |
+| Monitor setup (`dry_run: true`) or initial check                          | 1, 2 for more complex pages; 0 extra on 10-minute cache reuse                      |
+| Logo URL, estimates, balance, usage, stored results, webhooks             | 0                                                                                  |
 
 Blocked pages (HTTP 403 or block pages), sites that never answer, and 5xx errors cost 0 credits (the reserved hold is released); responded 404/410 pages cost 1 credit. Plans: Free 1,000 credits a month (20 requests a minute); Starter $19 a month for 15,000 credits; Growth $89 for 120,000; Scale $299 for 500,000 with Zero Data Retention. One-time packs: 10,000 credits for $20, 50,000 for $99.
 
