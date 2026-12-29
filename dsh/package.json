@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-gainflow",
-  "version": "1.0.0",
-  "description": "Gainflow for DeepSeek Harness: read web pages as Markdown or JSON, watch pages for changes, and get brand kits and DESIGN.md files",
+  "version": "1.0.1",
+  "description": "Gainflow for DeepSeek Harness: read web pages, PDFs and YouTube transcripts as Markdown or JSON, watch pages for changes, and get brand kits and DESIGN.md files",
   "type": "module",
   "main": "lib/index.js",
   "icon": "./icon.svg",

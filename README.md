@@ -6,7 +6,7 @@
 
 [![Listed on Best MCP](https://bestmcp.it/badge/listed.svg?theme=mono)](https://bestmcp.it/web-scraping/gainflow/)
 
-Live web data for your coding agent. [Gainflow](https://gainflow.ai) reads public web pages as they are right now and returns clean Markdown or JSON, including pages that need a full browser and PDFs. It also searches the web, maps and crawls sites, returns brand kits with KYB audits, and watches pages for changes.
+Live web data for your coding agent. [Gainflow](https://gainflow.ai) reads public web pages, PDFs and YouTube videos (with full spoken transcripts and timestamps at 1 credit) as they are right now and returns clean Markdown or JSON, including pages that need a full browser. It also searches the web, maps and crawls sites, returns brand kits with KYB audits, and watches pages for changes.
 
 This repository is the Gainflow plugin for Claude and Claude Code, ChatGPT and Codex, and [Grok Build](https://docs.gainflow.ai/integrations/grok-build), and the Gainflow extension for [Gemini CLI](https://geminicli.com). Each connects your agent to the hosted Gainflow MCP server at `https://mcp.gainflow.ai/mcp` and teaches it when to use each tool.
 

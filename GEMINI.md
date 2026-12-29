@@ -1,6 +1,6 @@
 # Gainflow
 
-The `gainflow` MCP server brings live web data into this session: public pages as they are right now, returned as clean Markdown or JSON (pages that need a full browser and PDFs included), web search, site maps, crawls and batches, brand kits with KYB audits, and monitors that report when a page changes.
+The `gainflow` MCP server brings live web data into this session: public pages, PDFs and YouTube video transcripts (with timestamps and language selection) as they are right now, returned as clean Markdown or JSON (pages that need a full browser included), web search, site maps, crawls and batches, brand kits with KYB audits, and monitors that report when a page changes.
 
 ## Sign in
 
@@ -8,7 +8,7 @@ The first Gainflow tool call opens a browser to sign in. If it does not, run `/m
 
 ## Pick the tool by the job
 
-- A URL the user gives, or facts that live on a page right now (prices, stock, listings, tables, contact details, posts, reviews): `scrape_url`. It renders pages that need a browser and reads PDFs.
+- A URL the user gives, or facts that live on a page or YouTube video right now (prices, stock, listings, tables, contact details, posts, reviews, spoken YouTube transcripts): `scrape_url`. It renders pages that need a browser, reads PDFs, and returns full YouTube transcripts with `[MM:SS]` timestamps in the original language by default at 1 credit (pass `transcript: {"language": "pl"}` to pick a caption language or `formats: ["markdown", "transcript"]` for structured segments).
 - Questions about a store or catalog ("cheapest", "in stock", "ending today"): open the site's own search results page with `scrape_url`, using its search URL with the user's query, instead of searching the web.
 - Finding which pages exist (articles, docs, company sites, news): `search_web`, then `scrape_url` on the results that matter. Search snippets can be days or months old, so never answer price, stock, availability or "right now" questions from snippets alone.
 - Every URL on one site: `map_site`. Many known URLs: `create_batch`, then `get_batch`. A whole site or section: `create_crawl`, then `get_crawl`.

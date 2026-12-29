@@ -1,7 +1,7 @@
 {
   "name": "opencode-gainflow",
-  "version": "1.0.0",
-  "description": "Gainflow for OpenCode: read live web pages as Markdown or JSON, get brand kits and DESIGN.md files, and watch pages for changes",
+  "version": "1.0.1",
+  "description": "Gainflow for OpenCode: read live web pages, PDFs and YouTube transcripts as Markdown or JSON, get brand kits and DESIGN.md files, and watch pages for changes",
   "type": "module",
   "main": "index.ts",
   "exports": {
