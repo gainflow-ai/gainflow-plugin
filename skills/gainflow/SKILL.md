@@ -293,9 +293,10 @@ Every paid answer reports `meta.credits_used` and `meta.credits_remaining` (also
 | Search                                                                        | 2, +1 for each result read with `scrape_options`                                                |
 | Map a site                                                                    | 1                                                                                               |
 | Batch or crawl                                                                | 1 per page the site answers (0 for blocked, empty or no-answer), 2 for more complex pages       |
-| Brand lookup or `DESIGN.md` (domain, URL, work email, ticker, ISIN or crypto) | 10 credits, KYB audit included (0 when the page cannot be read or identifier is not found)      |
-| Brand batch                                                                   | 10 credits, KYB audit included, per domain                                                      |
-| Card transaction descriptor to brand (`POST /v1/brands/transaction`)          | 10 credits when matched (0 credits on `404 NOT_FOUND` when uncertain)                           |
+| Brand lookup or `DESIGN.md` (domain, URL, work email, ticker, ISIN or crypto) | 5 credits, KYB audit included (0 when the page cannot be read or identifier is not found)       |
+| AI brand context (`include=context` or `format=context_md`)                   | +5 (10 total; waived if AI brand context cannot be generated)                                   |
+| Brand batch                                                                   | 5 credits, KYB audit included, per domain (+5 with `include=context`)                           |
+| Card transaction descriptor to brand (`POST /v1/brands/transaction`)          | 5 credits base when matched (+5 with `include=context`; 0 credits on `404 NOT_FOUND`)           |
 | Multi-page store brand profile                                                | 150 credits per page read successfully (0 credits for failed or 404 pages)                      |
 | Monitor check, the first one too                                              | 1, 2 for more complex pages; +1 on a change when read by an AI rule (deterministic rules add 0) |
 | Monitor setup (`dry_run: true`) or initial check                              | 1, 2 for more complex pages; 0 extra on 10-minute cache reuse                                   |
@@ -307,7 +308,7 @@ Worked examples:
 
 - **Answer a research question:** one search with `scrape_options` reading 3 results is 2 + 3 = 5 credits.
 - **Read 40 product pages:** one batch of 40 URLs is 40 credits, twice that at most if every page is a more complex one.
-- **Enrich and underwrite 25 merchants:** one brand batch with `include: ["styleguide", "kyb"]` is 25 lookups, 250 credits.
+- **Enrich and underwrite 25 merchants:** one brand batch with `include: ["styleguide", "kyb"]` is 25 lookups, 125 credits.
 - **Read a docs site:** a crawl with `max_pages: 200` costs at most 200 credits, twice that if every page is a more complex one. `max_pages` is a hard cap.
 - **Watch a pricing page:** hourly for 30 days is 720 checks, about 720 credits; every 5 minutes is about 8,640. Pick the slowest interval that still serves the user.
 

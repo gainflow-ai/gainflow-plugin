@@ -1,6 +1,6 @@
 {
   "name": "pi-gainflow",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Gainflow for Pi: read web pages, PDFs and YouTube transcripts as Markdown or JSON, watch pages for changes, and get brand kits and DESIGN.md files",
   "type": "module",
   "files": ["index.ts", "skills", "README.md", "LICENSE"],
