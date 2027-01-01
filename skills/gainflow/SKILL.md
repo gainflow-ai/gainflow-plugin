@@ -4,8 +4,8 @@ description: "Use Gainflow when the user needs live web data: a page, PDF or You
 license: MIT
 metadata:
   author: gainflow
-  version: "2.8"
-  last_verified: "2026-12-30"
+  version: "2.9"
+  last_verified: "2027-01-01"
 ---
 
 # Gainflow
@@ -75,7 +75,7 @@ Choose the narrowest call that returns what the task needs. REST paths are on `h
 | YouTube transcript language, no timestamps, or segments                                                  | `transcript: {"language": "pl", "timestamps": true}` (or `false` to omit), `formats: ["markdown", "transcript"]` for structured `data.transcript.segments` (1 credit, same on batches)                                        | `scrape_url`, `create_batch`                     | `/features/scrape`       |
 | HTML, links, images or a screenshot of a page                                                            | `formats`: `html`, `raw_html`, `links`, `images`, `screenshot`                                                                                                                                                                | `scrape_url`                                     | `/features/scrape`       |
 | Known CSS selectors to JSON fields (no extra cost)                                                       | `parse: {"price": ".price"}`                                                                                                                                                                                                  | `scrape_url`                                     | `/features/scrape`       |
-| Fields described in words or a JSON Schema (+4 credits)                                                  | `extract: {"prompt", "schema"}`                                                                                                                                                                                               | `scrape_url`                                     | `/features/scrape`       |
+| Fields described in words or a JSON Schema (+4 credits)                                                  | `extract: {"prompt", "schema"}` (add `"grounding": "quotes"` for server-verified `data.grounding` quotes, heading `section`, `char_span`, and country/currency checks at 0 extra credits)                                     | `scrape_url`                                     | `/features/scrape`       |
 | Main text only, or only some parts of a page                                                             | `only_main_content` (default `true`), `include_selectors`, `exclude_selectors`                                                                                                                                                | `scrape_url`                                     | `/features/scrape`       |
 | A long page within a token budget                                                                        | `max_tokens` (100 to 200,000); the answer says `meta.truncated`                                                                                                                                                               | `scrape_url`                                     | `/features/scrape`       |
 | A page that needs clicks, scrolling, typing or a wait                                                    | `render_js: true`, `wait_for_selector`, `wait_for_ms`, `actions` (up to 10), `timeout_ms` (up to `120000`)                                                                                                                    | `scrape_url`                                     | `/features/scrape`       |
@@ -121,6 +121,7 @@ Choose the narrowest call that returns what the task needs. REST paths are on `h
 - **Facts that live on a page or YouTube video** (prices, stock, listings, auctions, reviews, tables, YouTube spoken transcripts, contact details) come from `scrape_url` or `POST /v1/scrape`. On YouTube URLs (`watch`, `youtu.be`, Shorts, finished livestreams), `scrape_url` returns the full spoken transcript with timestamps in the video's original language by default (preferring manual captions over auto-generated) at 1 credit; pass `transcript: {"language": "pl"}` to pick a caption language or `formats: ["markdown", "transcript"]` for structured segments. Search snippets come from an index and can be days or months old: never answer price, stock, availability or "right now" questions from snippets alone.
 - **Store, marketplace or catalog questions** ("cheapest ...", "auctions ending today", "homes under $400k"): read the site's own search results page (its search URL with the user's query) instead of searching the web, then open single offers when you need their details.
 - **Check `meta.country` when country or local currency matters.** Direct exits run in `US`, `PL`, `GB`, `DE`, and `SG`; other `country` codes fall back to the nearest direct exit region (`meta.country_mismatch: true`, `meta.warnings`, and a leading Markdown notice). Never present a price read from a fallback exit country as local to the requested country.
+- **Ground high-stakes extractions with `extract.grounding: "quotes"` (0 extra credits beyond extract).** When extracting prices, plan tables or figures where proving the exact source row and currency matters, pass `extract: { prompt, schema, grounding: "quotes" }` alongside `country` so `data.grounding` verifies each value verbatim (`status`: `verified`, `partial`, `unverified`, or `currency_mismatch`).
 - **More than about 5 pages:** use a batch or a crawl, not a loop of single scrapes, and page through results with `next_cursor`.
 - **A purpose-built call beats a general scrape:** use a brand lookup for logos, colors and KYB, and a monitor for change tracking.
 - **Monitors by name:** the MCP tools that manage a monitor take it as the user names it (`monitor: "python.org downloads"`) or by `monitor_id`. A delete named in words shows the monitor first and deletes only after the user confirms.
@@ -154,7 +155,7 @@ Working example you can run as-is (daily check, 30 credits/month; pass `dry_run:
 }
 ```
 
-Show the returned `observed.values`, `example_alert`, and `estimated_credits_per_month` to the user. Once they confirm (and optionally give `destination_ids` from `https://app.gainflow.ai/destinations` for email, Slack, Telegram or webhooks), call `create_monitor` again without `dry_run` to save it at 0 extra credits.
+Show the returned `observed.values` (including each value's verbatim `evidence` quote and `section` so you can confirm the exact pricing card or table row), `example_alert`, and `estimated_credits_per_month` to the user. Once they confirm (and optionally give `destination_ids` from `https://app.gainflow.ai/destinations` for email, Slack, Telegram or webhooks), call `create_monitor` again without `dry_run` to save it at 0 extra credits. Future change events (`list_monitor_events` and `monitor.changed` webhooks) automatically include `evidence_before`, `evidence_after`, and `section` on watched `fields` and hold cross-currency flips (`currency_drift`) instead of firing false price alerts.
 
 **Over REST (`curl`):**
 
